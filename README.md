@@ -1,4 +1,4 @@
-# Talerzyk 1.0
+# Talerzyk 1.1
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -12,6 +12,14 @@ Adres: **https://talerzyk.radomskolastminute.pl/**
 - instalacja na telefonie (PWA), działanie offline, skróty z ikony „Dodaj posiłek” i „Dodaj wodę”.
 
 Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocnej ustawia się teraz w Profilu, import przyjmuje też kopię z aplikacji „Nawyki i Talerz”.
+
+## Nowości w 1.1
+- **Liczenie bez klucza AI**: wbudowana lista ponad 200 polskich produktów i dań (`produkty.js`).
+  - Wpisz albo powiedz, co jesz, np. „2 jajka, kromka chleba z masłem, kawa z mlekiem” lub „schabowy, ziemniaki i mizeria”, i dotknij ➜. Talerzyk sam rozpozna produkty i ilości (sztuki, kromki, łyżki, szklanki, gramy, „pół”, „duży”).
+  - 🔎 Wyszukiwarka w oknie posiłku: wpisz „jogurt” i dotknij produktu, a doda się typowa porcja. Gramy można poprawić.
+  - Z kluczem AI opis liczy Gemini. Gdy AI nie odpowie, Talerzyk sam policzy z listy.
+- **🔑 Przewodnik „darmowy klucz w 2 minuty”**: 4 kroki z przyciskiem do Google AI Studio i przyciskiem „📋 Wklej klucz i sprawdź”. Otwiera się z powitania, z Profilu i z okna posiłku po zrobieniu zdjęcia bez klucza.
+- Wartości na liście są typowe (na 100 g) i szacunkowe. Listę możesz rozszerzać w `produkty.js` – jeden wiersz na produkt, opis formatu jest na początku pliku.
 
 ## Uruchomienie (GitHub Pages + subdomena, tak jak smieci i wydarzenia)
 1. Na tym samym koncie GitHub, na którym są `smieci` i `wydarzenia`, utwórz repozytorium `talerzyk` (Public).
@@ -47,10 +55,11 @@ Przejdą profil, wszystkie dni z posiłkami i napojami, waga, ulubione, zdjęcia
 Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedzielone z innymi aplikacjami.
 
 ## Aktualizacje
-Po wgraniu nowych plików podbij `APP_VERSION` w `index.html` i `VERSION` w `sw.js`. Telefony pobiorą nową wersję przy najbliższym otwarciu.
+Po wgraniu nowych plików podbij `APP_VERSION` w `index.html` i `VERSION` w `sw.js` (teraz 1.1 i `talerzyk-v1.1`). Telefony pobiorą nową wersję przy najbliższym otwarciu.
 
 ## Pliki
 - `index.html` – cała aplikacja;
+- `produkty.js` – lista produktów i dań do liczenia bez AI;
 - `pamiec.js` – zdjęcia posiłków w IndexedDB;
 - `sw.js` – działanie offline;
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `favicon.svg` – instalacja i ikony;

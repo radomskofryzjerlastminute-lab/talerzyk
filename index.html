@@ -99,7 +99,7 @@
   .row{display:flex;gap:10px;align-items:center}
   .field{display:grid;gap:4px;margin-bottom:10px}
   .field label{font-size:13px;color:var(--muted);font-weight:600}
-  input[type=number],input[type=text],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;outline:none}
+  input[type=number],input[type=text],input[type=search],input[type=password],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;outline:none}
   input:focus,select:focus,textarea:focus{border-color:var(--accent)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}
@@ -407,6 +407,18 @@
   .wl{margin:0 0 10px;padding-left:2px;list-style:none}
   .wl li{margin:6px 0}
   .foot a{color:var(--accent)}
+  .psearch{margin-top:8px}
+  .pres{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+  .pres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;cursor:pointer}
+  .pres button small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+  .pres button b{white-space:nowrap;color:var(--accent)}
+  .kw{padding-left:22px;margin:0 0 12px}
+  .kw li{margin:0 0 14px;line-height:1.45}
+  .kw .kwa{display:block;text-align:center;text-decoration:none;margin-top:8px}
+  .mock{margin-top:8px;padding:10px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);display:flex;gap:8px;align-items:center}
+  .mbtn{background:#1A73E8;color:#fff;border-radius:18px;padding:6px 14px;font-weight:700;font-size:13px}
+  .mkey{font-family:ui-monospace,monospace;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mcopy{font-size:18px}
   @media (max-width:430px){ .brand{font-size:17px;gap:6px} .brand svg{width:26px;height:26px} header.top{padding-left:8px} }
   @media (max-width:370px){ .brand > span{display:none} }
 </style>
@@ -567,7 +579,8 @@
         <li>💧 Woda, 👟 kroki i ⚖️ waga w jednym miejscu, z dziennym limitem na odchudzanie.</li>
         <li>🔒 <b>Bez konta i za darmo.</b> Wszystko zostaje w Twoim telefonie.</li>
       </ul>
-      <div class="small muted">Zacznij od profilu poniżej. Do liczenia ze zdjęć wklej darmowy klucz Gemini (instrukcja niżej) – albo wpisuj posiłki ręcznie.</div>
+      <div class="small muted">Zacznij od profilu poniżej. Kalorie policzysz od razu, wpisując, co jesz (np. „2 jajka, kromka chleba”) – mam listę ponad 200 produktów i dań. Do liczenia ze zdjęć potrzebny jest darmowy klucz Google:</div>
+      <button class="btn block" data-kw style="margin-top:10px">🔑 Włącz liczenie ze zdjęć (2 min)</button>
     </div>
     <div class="card" id="profileCard">
       <h2>👤 Profil</h2>
@@ -616,6 +629,7 @@
 
     <div class="card">
       <h2>📸 Rozpoznawanie zdjęć</h2>
+      <button class="btn block" data-kw style="margin-bottom:12px">🧭 Przewodnik: darmowy klucz w 2 minuty</button>
       <div class="prov">
         <div class="provhead"><b>Gemini</b><span class="pill">darmowy</span><a class="keylink" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Faistudio.google.com%2Fapp%2Fapikey" target="_blank" rel="noopener">🔑 Utwórz klucz ↗</a></div>
         <div class="keylist" id="gKeys"></div>
@@ -737,6 +751,7 @@
       <input id="hint" type="text" enterkeyhint="send" placeholder="💬 np. 2 jajka, kromka chleba, kawa z mlekiem">
       <button class="btn" id="analyze" disabled aria-label="Policz">➜</button>
     </div>
+    <div class="psearch"><input id="pSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 Szukaj na liście produktów, np. jogurt, schabowy"><div id="pRes" class="pres"></div></div>
     <div id="aiStatus" class="small" style="margin-top:8px"></div>
     <button class="btn ghost block" id="manual" style="margin-top:8px">✍️ Wpisz ręcznie</button>
 
@@ -749,6 +764,27 @@
       <div id="aiNotes" class="small" style="margin-top:6px"></div>
       <button class="btn block" id="saveMeal" style="margin-top:12px">✓ Zapisz</button>
     </div>
+  </div>
+</div>
+
+<!-- arkusz: przewodnik – darmowy klucz Gemini -->
+<div class="sheet-bg" id="keyWizBg">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="kwTitle">
+    <div class="row" style="justify-content:space-between"><h3 id="kwTitle">🔑 Liczenie ze zdjęć w 2 minuty</h3><button class="iconbtn" id="kwClose" aria-label="Zamknij">✕</button></div>
+    <p class="small" style="margin:4px 0 10px">Jedzenie na zdjęciu rozpoznaje sztuczna inteligencja Google (Gemini). Potrzebujesz do tego własnego <b>darmowego klucza</b> – to coś jak hasło dostępu. Bez karty i bez opłat.</p>
+    <ol class="kw">
+      <li><b>Otwórz Google AI Studio</b> i zaloguj się kontem Google (tym samym co do Gmaila lub YouTube).
+        <a class="btn block kwa" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Faistudio.google.com%2Fapp%2Fapikey" target="_blank" rel="noopener">🌐 Otwórz Google AI Studio ↗</a></li>
+      <li><b>Kliknij „Create API key”</b> (Utwórz klucz API). Jeśli Google zapyta o regulamin albo projekt – zaakceptuj i zostaw domyślny.
+        <div class="mock"><span class="mbtn">🔑 Create API key</span></div></li>
+      <li><b>Skopiuj klucz</b> – długi ciąg znaków zaczynający się od <code>AQ.</code> albo <code>AIza</code>. Obok jest przycisk kopiowania.
+        <div class="mock"><span class="mkey">AQ.Ab8RN6K••••••••x3Fq</span><span class="mcopy">⧉</span></div></li>
+      <li><b>Wróć do Talerzyka</b> i dotknij:
+        <button class="btn block kwa" id="kwPaste">📋 Wklej klucz i sprawdź</button>
+        <div class="keyrow" style="margin-top:8px"><input id="kwKey" type="password" autocomplete="off" spellcheck="false" placeholder="…albo wklej klucz tutaj"><button class="btn" id="kwAdd" aria-label="Zapisz klucz">✓</button></div>
+        <div id="kwStatus" class="small" style="margin-top:8px"></div></li>
+    </ol>
+    <div class="small muted">🔒 Klucz zostaje tylko w tym telefonie i służy wyłącznie do rozpoznawania Twoich posiłków. Darmowy dzienny limit Google wystarcza na zwykłe codzienne liczenie. Bez klucza też policzysz kalorie – wpisz, co jesz, albo wybierz z listy produktów.</div>
   </div>
 </div>
 
@@ -767,10 +803,11 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<script src="produkty.js"></script>
 <script src="pamiec.js"></script>
 <script>
 (() => {
-  const APP_VERSION = '1.0';
+  const APP_VERSION = '1.1';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -1424,13 +1461,15 @@
     $('result').classList.add('hidden'); $('mealName').value = ''; $('aiNotes').textContent = '';
     $('manual').classList.remove('hidden'); document.querySelectorAll('#result .card').forEach(n => n.remove()); $('addItem').classList.remove('hidden');
     qMult = 1; document.querySelectorAll('#qPort button').forEach(x => x.classList.toggle('on', x.dataset.m === '1')); renderQuick();
+    $('pSearch').value = ''; $('pRes').innerHTML = '';
+    if (!hasAnyKey(aiCfg())) { $('aiStatus').innerHTML = '<span class="muted">💡 Wpisz, co jesz (np. „2 jajka, kromka chleba z masłem”) i dotknij ➜ albo wyszukaj produkt. <a href="#" data-kw>📸 Liczenie ze zdjęć – włącz</a></span>'; bindKw($('aiStatus')); }
     $('sheetBg').classList.add('open');
   }
   function closeSheet(){ if (aiAbort) aiAbort.abort(); stopMic(true); $('sheetBg').classList.remove('open'); }
   $('fabAdd').onclick = () => openSheet();
   $('closeSheet').onclick = closeSheet;
   $('sheetBg').addEventListener('click', e => { if (e.target === $('sheetBg')) closeSheet(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); $('drinkSheetBg').classList.remove('open'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); $('drinkSheetBg').classList.remove('open'); $('keyWizBg').classList.remove('open'); } });
 
   function loadImage(file){ return new Promise((res, rej) => { const url = URL.createObjectURL(file); const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; }); }
   function scaled(im, max, q, asUrl){
@@ -1478,9 +1517,9 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     if (!photoBlob && !desc) return;
     const st = $('aiStatus');
     if (!hasAnyKey(aiCfg())) {
-      st.innerHTML = '🔑 <a href="#" id="goAi">Dodaj klucz AI w Profilu</a> albo wpisz ręcznie.';
-      $('goAi').onclick = e => { e.preventDefault(); closeSheet(); showTab('profile'); };
-      $('manual').classList.remove('hidden');
+      if (desc) { localAnalyze(desc); return; }
+      st.innerHTML = '📸 Zdjęcie zapisze się przy posiłku. Żeby kalorie liczyły się ze zdjęcia, <a href="#" data-kw>🔑 włącz darmowy klucz (2 min)</a>.<br>Albo wpisz wyżej, co jest na talerzu (np. „schabowy, ziemniaki, mizeria”) i dotknij ➜.';
+      bindKw(st); $('hint').focus();
       return;
     }
     if (aiAbort) aiAbort.abort();
@@ -1509,6 +1548,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
       $('manual').classList.add('hidden');
     } catch (e) {
       if (e && e.name === 'AbortError') { if (aiAbort === ctrl) st.innerHTML = ''; return; }
+      if (desc && localAnalyze(desc, '⚠️ AI niedostępne – policzyłem z listy produktów.')) return;
       st.innerHTML = '<span class="status-err">⚠️ ' + esc(e && e.message || 'Nie udało się.') + '</span>';
       $('manual').classList.remove('hidden');
     } finally { clearInterval(tick); $('analyze').disabled = !photoBlob && !$('hint').value.trim(); if (aiAbort === ctrl) aiAbort = null; }
@@ -2506,6 +2546,141 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#tab-today > .card[data-k]')) e.preventDefault(); });
     $('cardReset').onclick = async e => { e.preventDefault(); await saveCardOrder(null); applyCardOrder(); toast('↺ Domyślna kolejność kart'); };
   })();
+
+
+  // ---------- LISTA PRODUKTÓW: liczenie bez AI ----------
+  const pnorm = s => String(s || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.,\s]/g, ' ');
+  const PSTOP = new Set(['z','ze','i','w','na','do','oraz','bez','po','od','lub','albo','okolo','troche','plus','tego','jak','dla','moj','moja']);
+  const ptoks = s => pnorm(s).split(/[\s,.]+/).filter(w => w.length >= 3 && !PSTOP.has(w));
+  const PRODS = (window.PRODUKTY || []).map((r, i) => ({ i, name:r[0], cat:FOOD[r[1]] ? r[1] : 'inne', kcal:r[2], p:r[3], c:r[4], f:r[5], sug:r[6], g:r[7], unit:r[8], pg:r[10] || r[7],
+    al:[r[0]].concat(String(r[9] || '').split('|')).map(ptoks).filter(a => a.length) }));
+  // wspólny początek słów (odmiana: jajko/jajka, chleb/chleba)
+  function tmatch(a, b){ let n = 0; const L = Math.min(a.length, b.length); while (n < L && a[n] === b[n]) n++; return n >= Math.min(4, a.length, b.length) && n >= 3 ? n : 0; }
+  // najlepszy produkt dla słów użytkownika: wszystkie słowa nazwy/synonimu muszą pasować
+  function bestProd(U){
+    let best = null, bs = 0, used = null;
+    for (const pr of PRODS) for (const A of pr.al) {
+      let s = 0; const u = new Set(); let ok = true;
+      for (const a of A) { let m = 0, mi = -1; U.forEach((w, j) => { const t = tmatch(a, w); if (!t) return; const v = t * 10 - Math.min(5, Math.abs(a.length - w.length)); if (v > m) { m = v; mi = j; } }); if (!m) { ok = false; break; } s += m; u.add(mi); }
+      if (!ok) continue;
+      s = s * 10 + A.length * 30;
+      if (s > bs || (s === bs && best && pr.name.length < best.name.length)) { bs = s; best = pr; used = u; }
+    }
+    return best ? { pr:best, used } : null;
+  }
+  const NUMW = { pol:.5, polowa:.5, polowka:.5, poltora:1.5, jeden:1, jedna:1, jedno:1, jedna:1, dwa:2, dwie:2, dwoch:2, trzy:3, cztery:4, piec:5, szesc:6, kilka:3, pare:2 };
+  const SIZEW = { maly:.7, mala:.7, male:.7, malego:.7, malej:.7, duzy:1.4, duza:1.4, duze:1.4, duzego:1.4, duzej:1.4, spory:1.3, sporo:1.3 };
+  const UNITW = [[/^(g|gr|gram|gramy|gramow)$/, 'g'], [/^kg$/, 'kg'], [/^ml$/, 'ml'], [/^(l|litr|litra|litry)$/, 'l'], [/^szklan/, 'szklanka'], [/^lyzecz/, 'łyżeczka'], [/^lyz(ka|ki|ke|ek|kami)$/, 'łyżka'],
+    [/^krom/, 'kromka'], [/^plast/, 'plaster'], [/^garsc/, 'garść'], [/^kub(ek|ki|ka|kow)$/, 'kubek'], [/^(miska|miski|miske|misek|miseczka|miseczki|miseczke)$/, 'miska'], [/^talerz(e|a|y)?$/, 'talerz'],
+    [/^pusz(ka|ki|ke|ek)$/, 'puszka'], [/^butel/, 'butelka'], [/^kielis/, 'kieliszek'], [/^kawal/, 'kawałek'], [/^porc(ja|je|ji|jе|jа)?$/, 'porcja'], [/^(szt|sztuk|sztuka|sztuki|sztuke)$/, 'szt.'], [/^opak/, 'opak.'], [/^tabliczk/, 'tabliczka'], [/^rzad|^rzed/, 'rząd'], [/^galk/, 'gałka']];
+  const UNIT_G = { 'szklanka':250, 'łyżeczka':5, 'łyżka':15, 'kromka':35, 'plaster':15, 'garść':30, 'kubek':250, 'miska':300, 'talerz':350, 'puszka':330, 'butelka':500, 'kieliszek':100, 'kawałek':100, 'tabliczka':100, 'rząd':25, 'gałka':60 };
+  function parseChunk(chunk){
+    let s = ' ' + pnorm(chunk) + ' ', qty = null, unit = null, mult = 1;
+    let m = s.match(/(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|l)(?=\s)/);
+    if (m) { qty = parseFloat(m[1].replace(',', '.')); unit = m[2] === 'gr' ? 'g' : m[2]; s = s.replace(m[0], ' '); }
+    else if ((m = s.match(/(\d+(?:[.,]\d+)?)/))) { qty = parseFloat(m[1].replace(',', '.')); s = s.replace(m[0], ' '); }
+    const words = s.split(/\s+/).filter(Boolean).filter(w => {
+      if (qty == null && NUMW[w] != null) { qty = NUMW[w]; return false; }
+      if (SIZEW[w]) { mult = SIZEW[w]; return false; }
+      if (!unit) { const u = UNITW.find(x => x[0].test(w)); if (u) { unit = u[1]; return false; } }
+      return true;
+    });
+    let U = words.filter(w => w.length >= 3 && !PSTOP.has(w));
+    const out = [], miss = [];
+    for (let round = 0; U.length && round < 4; round++) {
+      const b = bestProd(U);
+      if (!b) { miss.push(U.join(' ')); break; }
+      const pr = b.pr; let g;
+      if (round === 0 && unit && /^(g|kg|ml|l)$/.test(unit)) g = qty * ({ g:1, ml:1, kg:1000, l:1000 })[unit];
+      else if (round === 0 && unit) g = (qty || 1) * (unit === 'porcja' ? pr.pg : pr.unit === unit ? pr.g : (UNIT_G[unit] || pr.g));
+      else if (round === 0 && qty != null) g = qty * (qty % 1 && pr.unit !== 'szt.' ? pr.pg : pr.g);
+      else g = pr.pg;
+      if (round === 0) g *= mult;
+      out.push({ pr, g:Math.max(1, Math.round(g)) });
+      U = U.filter((w, j) => !b.used.has(j));
+    }
+    return { out, miss };
+  }
+  function localParse(desc){
+    const parts = (' ' + desc + ' ').replace(/\s(i|oraz|plus|a do tego|do tego)\s/gi, ',').split(/[,;\n+]+/).map(x => x.trim()).filter(Boolean);
+    const items = [], miss = [];
+    parts.forEach(pt => { const r = parseChunk(pt); r.out.forEach(x => items.push(x)); if (r.miss.length) miss.push(pt); });
+    return { items, miss };
+  }
+  const prItem = (pr, g) => ({ name:pr.name, cat:pr.cat, grams:g, per:{ kcal:pr.kcal / 100, p:pr.p / 100, c:pr.c / 100, f:pr.f / 100, sug:(pr.sug || 0) / 100 } });
+  // zwraca true, gdy coś rozpoznano
+  function localAnalyze(desc, lead){
+    const st = $('aiStatus'), r = localParse(desc);
+    if (!r.items.length) {
+      st.innerHTML = '🔎 Nie znalazłem „' + esc(desc) + '” na liście. Spróbuj prostszej nazwy (np. „kurczak”, „zupa”), wyszukaj produkt poniżej albo dodaj ręcznie.';
+      $('manual').classList.remove('hidden'); return false;
+    }
+    showResult({ meal_name: desc.length <= 40 ? desc.charAt(0).toUpperCase() + desc.slice(1) : '', items:[] });
+    items = r.items.map(x => prItem(x.pr, x.g)); renderItems();
+    $('aiNotes').innerHTML = '<span class="pill">📖 z listy produktów</span> Ilości są szacunkowe – popraw gramy, jeśli trzeba.' + (r.miss.length ? '<br>❓ Nie znalazłem: ' + esc(r.miss.join(', ')) + ' – dodaj przez „＋ Składnik”.' : '');
+    st.innerHTML = lead ? '<span class="muted">' + lead + '</span>' : '';
+    $('manual').classList.add('hidden');
+    return true;
+  }
+  // wyszukiwarka
+  function searchProds(q){
+    const U = ptoks(q); if (!U.length) return [];
+    const res = [];
+    for (const pr of PRODS) {
+      let best = 0;
+      pr.al.forEach((A, ai) => { let s = 0, ok = true; for (const u of U) { let m = 0; A.forEach((a, k) => { const t = tmatch(a, u); if (t >= Math.min(5, a.length, u.length)) m = Math.max(m, t + (a === u ? 3 : 0) + (k === 0 ? 1 : 0)); }); if (!m) { ok = false; break; } s += m; } if (ok) best = Math.max(best, s * 10 - A.length + (ai === 0 ? 8 : 0)); });
+      if (best) res.push([best, pr]);
+    }
+    return res.sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length).slice(0, 8).map(x => x[1]);
+  }
+  const portTxt = pr => (pr.pg === pr.g ? '1 ' + pr.unit : pr.unit === 'szt.' ? Math.round(pr.pg / pr.g) + ' szt.' : 'porcja') + ' · ' + fmt(pr.pg) + ' g';
+  $('pSearch').addEventListener('input', () => {
+    const L = searchProds($('pSearch').value), box = $('pRes');
+    box.innerHTML = L.map(pr => `<button type="button" data-pi="${pr.i}"><span>${FOOD[pr.cat].i} ${esc(pr.name)}<small>${portTxt(pr)}</small></span><b>${fmt(pr.kcal * pr.pg / 100)} kcal</b></button>`).join('')
+      + ($('pSearch').value.trim().length >= 3 && !L.length ? '<div class="small muted">Brak na liście – dodaj przez „✍️ Wpisz ręcznie”.</div>' : '');
+    box.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => {
+      const pr = PRODS[+b.dataset.pi];
+      if ($('result').classList.contains('hidden')) showResult({ meal_name:'', items:[] });
+      items.push(prItem(pr, pr.pg)); renderItems();
+      $('manual').classList.add('hidden'); $('pSearch').value = ''; box.innerHTML = '';
+      toast('＋ ' + pr.name + ' · popraw gramy, jeśli trzeba');
+    });
+  });
+
+  // ---------- PRZEWODNIK: darmowy klucz Gemini ----------
+  function openKeyWiz(){ $('kwStatus').innerHTML = ''; $('kwKey').value = ''; $('keyWizBg').classList.add('open'); }
+  function closeKeyWiz(){ $('keyWizBg').classList.remove('open'); }
+  function bindKw(root){ (root || document).querySelectorAll('[data-kw]').forEach(b => b.onclick = e => { e.preventDefault(); openKeyWiz(); }); }
+  bindKw();
+  $('kwClose').onclick = closeKeyWiz;
+  $('keyWizBg').addEventListener('click', e => { if (e.target === $('keyWizBg')) closeKeyWiz(); });
+  async function kwAddKey(raw){
+    const st = $('kwStatus'), key = String(raw || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+    if (key.length < 20) { st.innerHTML = '<span class="status-err">To nie wygląda na klucz – wróć do Google AI Studio i skopiuj go jeszcze raz w całości.</span>'; return; }
+    const prov = /^sk-ant-/.test(key) ? 'claude' : 'gemini';
+    if (prov === 'gemini' && !/^(AQ\.|AIza)/.test(key)) { st.innerHTML = '<span class="status-err">Klucz Gemini zaczyna się od „AQ.” albo „AIza”. Skopiuj go jeszcze raz (przycisk kopiowania obok klucza).</span>'; return; }
+    const c = aiCfg(); let k = c.keys[prov].find(x => x.key === key);
+    if (!k) { k = { id:newId(), key, label:'' }; c.keys[prov].push(k); saveAiCfg(c); }
+    st.innerHTML = '<span class="spinner"></span>&nbsp; Sprawdzam klucz…';
+    try {
+      await pickModel(prov, key);
+      parseJson(await callProvider(prov, key, aiCfg(), 'Odpowiedz wyłącznie JSON-em: {"ok":true}', null));
+      markKey(prov, k.id, { state:'ok', until:0, note:'', lastOk:Date.now() });
+      st.innerHTML = '<span class="status-ok">✅ Gotowe! Zrób zdjęcie posiłku – kalorie policzą się same.</span>';
+      toast('✅ Klucz działa'); setTimeout(closeKeyWiz, 2500);
+    } catch (e) {
+      const kind = e && e.kind || 'other';
+      if (kind === 'invalid') { const c2 = aiCfg(); c2.keys[prov] = c2.keys[prov].filter(x => x.id !== k.id); saveAiCfg(c2); st.innerHTML = '<span class="status-err">Google nie przyjął tego klucza. Skopiuj go jeszcze raz w całości albo utwórz nowy.</span>'; }
+      else { markKey(prov, k.id, kind === 'limit' || kind === 'credit' ? { state:kind, until:Date.now() + (e.retryMs || 0) } : {}); st.innerHTML = '<span class="status-ok">✓ Klucz zapisany.</span> <span class="muted">Teraz nie udało się go sprawdzić (' + esc(e && e.message || 'błąd') + '). Spróbuj zrobić zdjęcie za chwilę.</span>'; }
+    }
+    if (!$('tab-profile').classList.contains('hidden')) fillAi();
+  }
+  $('kwAdd').onclick = () => kwAddKey($('kwKey').value);
+  $('kwKey').addEventListener('keydown', e => { if (e.key === 'Enter') kwAddKey($('kwKey').value); });
+  $('kwPaste').onclick = async () => {
+    try { const t = await navigator.clipboard.readText(); if (!t || !t.trim()) throw 0; $('kwKey').value = t.trim(); kwAddKey(t); }
+    catch { $('kwStatus').innerHTML = '<span class="muted">Nie mam dostępu do schowka. Przytrzymaj pole wyżej, wybierz „Wklej” i dotknij ✓.</span>'; $('kwKey').focus(); }
+  };
 
   // ---------- POLEĆ (Facebook, Messenger, WhatsApp, link, QR) ----------
   const SHARE_URL = 'https://talerzyk.radomskolastminute.pl/';
