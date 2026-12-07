@@ -133,11 +133,15 @@
   .sheet h3{margin:0 0 12px;font-size:18px}
   .drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:var(--card)}
   .drop img{max-width:100%;max-height:240px;border-radius:12px;display:block;margin:0 auto}
-  .item{display:grid;grid-template-columns:58px 1fr 62px 46px 26px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .item{display:grid;grid-template-columns:30px 1fr 84px 66px 28px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .item .ie{font-size:22px;text-align:center}
+  .item .nm{font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+  .item .grw{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+  .item .grw input{text-align:right}
   .item .catsel{padding:7px 2px;font-size:16px;text-overflow:clip}
   .item input{padding:7px 8px}
   .item .k{font-weight:700;text-align:right}
-  .item .sub{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:-4px}
+  .item .sub{grid-column:2/-1;font-size:12px;color:var(--muted);margin-top:-4px}
   .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
   .pill.low{background:var(--warn-soft);color:var(--warn)}
   .spinner{width:18px;height:18px;border:3px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:middle}
@@ -427,8 +431,14 @@
   .ktile .kb:empty{display:none}
   .khead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
   .khead .btn{padding:7px 12px}
-  .kbar{position:sticky;bottom:0;z-index:3;width:100%;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 14px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
-  .kbar b{color:var(--accent-soft)}
+  .kbar{position:sticky;bottom:0;z-index:3;margin-top:12px;display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:10px 0 calc(4px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--card) 75%,transparent)}
+  .kbar.hidden{display:none}
+  .kbar button{border:0;border-radius:14px;padding:12px 10px;font-weight:800;font-size:14px;cursor:pointer;line-height:1.2}
+  .kbar #kMore{background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+  .kbar #kDone{background:var(--accent);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .kbar small{display:block;font-weight:600;font-size:12px;opacity:.9;margin-top:2px}
+  .btn.ghost.morebtn{margin-top:10px;font-weight:800;background:var(--accent-soft);border:2px dashed color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
+  .mform{margin-top:10px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
   .pres{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .pres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;cursor:pointer}
   .pres button small{display:block;color:var(--muted);font-weight:500;font-size:12px}
@@ -782,19 +792,22 @@
       <div class="mhead"><b>🛒 Bez AI</b><span class="small muted">wybierz jak w kasie samoobsługowej</span></div>
       <div id="kiosk"></div>
       <div class="psearch"><input id="pSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 Szukaj produktu, np. jogurt, schabowy"><div id="pRes" class="pres"></div></div>
-      <button class="btn ghost block" id="manual" style="margin-top:8px">✍️ Wpisz ręcznie (własny produkt)</button>
+      <button class="btn ghost block" id="manual" style="margin-top:8px">✍️ Własny produkt – przepisz z etykiety</button>
+      <div id="manualBox"></div>
     </section>
 
     <div id="result" class="hidden" style="margin-top:12px">
-      <input id="mealName" type="text" placeholder="Nazwa posiłku">
+      <div class="mhead" style="margin-bottom:6px"><b>🧾 Twój posiłek</b><span class="small muted">gramy możesz poprawić</span></div>
+      <input id="mealName" type="text" placeholder="Nazwa (nieobowiązkowo), np. Obiad">
       <div id="items"></div>
-      <button class="btn ghost block" id="addItem" style="margin-top:8px">＋ Składnik</button>
+      <button class="hidden" id="addItem" type="button" aria-hidden="true"></button>
+      <button class="btn ghost block morebtn" id="moreItem" type="button">➕ Dodaj kolejny produkt do posiłku</button>
       <div class="row" style="justify-content:space-between;margin:14px 0 2px"><span id="mealQ"></span><b id="totK">0 kcal</b></div>
       <div class="small muted" id="totM"></div>
       <div id="aiNotes" class="small" style="margin-top:6px"></div>
-      <button class="btn block" id="saveMeal" style="margin-top:12px">✓ Zapisz</button>
+      <button class="btn block hidden" id="saveMeal" type="button">✓ Zakończ posiłek</button>
     </div>
-    <button type="button" class="kbar hidden" id="kBar"><span>🧾 <span id="kBarN"></span></span><b id="kBarK"></b><span>Zapisz ↓</span></button>
+    <div class="kbar hidden" id="kBar"><button type="button" id="kMore">➕ Dodaj kolejny produkt</button><button type="button" id="kDone">✓ Zakończ posiłek<small id="kBarK"></small></button></div>
   </div>
 </div>
 
@@ -834,11 +847,11 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="produkty.js?v=1.3"></script>
-<script src="pamiec.js?v=1.3"></script>
+<script src="produkty.js?v=1.5"></script>
+<script src="pamiec.js?v=1.5"></script>
 <script>
 (() => {
-  const APP_VERSION = '1.3';
+  const APP_VERSION = '1.5';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -892,7 +905,7 @@
   // Napoje: kcal i cukry wolne na 100 ml (typowe wartości)
   const DRINKS = [
     { k:'woda',   i:'💧', n:'Woda',      t:5 },
-    { k:'gaz',    i:'🫧', n:'Gazowana',  t:5 },
+    { k:'gaz',    i:'💦', n:'Gazowana',  t:5 },
     { k:'herbata',i:'🍵', n:'Herbata',   t:4, full:'Herbata bez cukru' },
     { k:'kawa',   i:'☕', n:'Kawa',      t:4, kcal:2, full:'Kawa bez cukru' },
     { k:'mleko',  i:'🥛', n:'Mleko',     t:3, kcal:50, full:'Mleko, kefir, napój roślinny' },
@@ -916,7 +929,7 @@
   const FOOD = {
     warzywa:      { i:'🥦', n:'Warzywa', s:5, veg:true },
     owoce:        { i:'🍎', n:'Owoce', s:5, veg:true },
-    straczki:     { i:'🫘', n:'Strączki', s:5, veg:true },
+    straczki:     { i:'🥫', n:'Strączki', s:5, veg:true },
     zboza:        { i:'🌾', n:'Pełne ziarna', s:4 },
     bialko:       { i:'🍗', n:'Mięso, ryby, jajka', s:4 },
     nabial:       { i:'🧀', n:'Nabiał', s:4 },
@@ -1490,7 +1503,7 @@
     $('preview').classList.add('hidden'); $('dropTxt').classList.remove('hidden');
     $('photo').value = ''; $('hint').value = ''; $('analyze').disabled = true; $('aiStatus').innerHTML = ''; stopMic(true);
     $('result').classList.add('hidden'); $('mealName').value = ''; $('aiNotes').textContent = '';
-    $('manual').classList.remove('hidden'); document.querySelectorAll('#result .card').forEach(n => n.remove()); $('addItem').classList.remove('hidden');
+    $('manual').classList.remove('hidden'); $('manualBox').innerHTML = '';
     qMult = 1; document.querySelectorAll('#qPort button').forEach(x => x.classList.toggle('on', x.dataset.m === '1')); renderQuick();
     $('pSearch').value = ''; $('pRes').innerHTML = '';
     const hasKey = hasAnyKey(aiCfg());
@@ -1522,7 +1535,7 @@
       thumb = scaled(im, 160, 0.7, true);
       $('preview').src = scaled(im, 720, 0.8, true);
       $('preview').classList.remove('hidden'); $('dropTxt').classList.add('hidden');
-      $('analyze').disabled = false; $('manual').classList.add('hidden');
+      $('analyze').disabled = false; 
       runAnalysis();
     } catch { toast('⚠️ Nie udało się wczytać zdjęcia'); }
   });
@@ -1580,7 +1593,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
       const data = parseJson(r.text);
       st.innerHTML = `<span class="status-ok">✓ ${secs()} s</span>`;
       showResult(data);
-      $('manual').classList.add('hidden');
+      
     } catch (e) {
       if (e && e.name === 'AbortError') { if (aiAbort === ctrl) st.innerHTML = ''; return; }
       if (desc && localAnalyze(desc, '⚠️ AI niedostępne – policzyłem z listy produktów.')) return;
@@ -1635,7 +1648,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   $('analyze').onclick = runAnalysis;
   $('hint').addEventListener('input', () => { $('analyze').disabled = !photoBlob && !$('hint').value.trim(); });
   $('hint').addEventListener('keydown', e => { if (e.key === 'Enter' && (photoBlob || $('hint').value.trim())) runAnalysis(); });
-  $('manual').onclick = () => { showResult({ meal_name:'', items:[] }); $('manual').classList.add('hidden'); $('addItem').click(); };
+  $('manual').onclick = () => $('addItem').click();
 
   function showResult(data){
     items = (data.items || []).map(it => {
@@ -1655,18 +1668,14 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const box = $('items'); box.innerHTML = '';
     items.forEach((it, i) => {
       const row = document.createElement('div'); row.className = 'item';
-      row.innerHTML = `<select class="catsel" aria-label="Kategoria">${catOptions(it.cat)}</select>
-        <input type="text" class="nm" aria-label="Nazwa">
-        <input type="number" class="gr" inputmode="numeric" min="0" aria-label="Gramy">
-        <div class="k"></div><button class="iconbtn" aria-label="Usuń składnik">✕</button><div class="sub"></div>`;
-      const [sel, nm, gr] = [row.querySelector('.catsel'), row.querySelector('.nm'), row.querySelector('.gr')];
-      nm.value = it.name; gr.value = it.grams;
-      const k = row.querySelector('.k'), sub = row.querySelector('.sub');
-      const upd = () => { const v = itemVals(it); k.textContent = fmt(v.kcal); sub.textContent = `B ${fmt1(v.p)} · W ${fmt1(v.c)} · T ${fmt1(v.f)} g${v.sug >= 1 ? ` · 🍬 ${fmt(v.sug)} g` : ''}`; renderTotals(); };
-      nm.oninput = () => it.name = nm.value;
+      row.innerHTML = `<span class="ie">${it.em || (FOOD[it.cat] || FOOD.inne).i}</span><span class="nm"></span>
+        <label class="grw"><input type="number" class="gr" inputmode="numeric" min="0" aria-label="Gramy"><span>g</span></label>
+        <div class="k"></div><button class="iconbtn" aria-label="Usuń produkt">✕</button><div class="sub"></div>`;
+      const gr = row.querySelector('.gr'), k = row.querySelector('.k'), sub = row.querySelector('.sub');
+      row.querySelector('.nm').textContent = it.name; gr.value = it.grams;
+      const upd = () => { const v = itemVals(it); k.textContent = fmt(v.kcal) + ' kcal'; sub.textContent = `B ${fmt1(v.p)} · W ${fmt1(v.c)} · T ${fmt1(v.f)} g${v.sug >= 1 ? ` · 🍬 ${fmt(v.sug)} g` : ''}`; renderTotals(); };
       gr.oninput = () => { it.grams = Math.max(0, +gr.value || 0); upd(); };
-      sel.onchange = () => { it.cat = sel.value; renderTotals(); };
-      row.querySelector('.iconbtn').onclick = () => { items.splice(i,1); renderItems(); };
+      row.querySelector('.iconbtn').onclick = () => { items.splice(i,1); renderItems(); if (!items.length) $('result').classList.add('hidden'); };
       box.appendChild(row); upd();
     });
     renderTotals();
@@ -1679,7 +1688,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   function renderTotals(){
     const m = currentMeal();
     $('totK').textContent = fmt(m.kcal) + ' kcal';
-    const kb = $('kBar'); if (kb) { kb.classList.toggle('hidden', !items.length); $('kBarN').textContent = items.length + ' ' + (items.length === 1 ? 'pozycja' : items.length < 5 ? 'pozycje' : 'pozycji'); $('kBarK').textContent = fmt(m.kcal) + ' kcal'; }
+    const kb = $('kBar'); if (kb) { kb.classList.toggle('hidden', !items.length); $('kBarK').textContent = items.length + ' ' + (items.length === 1 ? 'produkt' : items.length < 5 ? 'produkty' : 'produktów') + ' · ' + fmt(m.kcal) + ' kcal'; }
     if (kGroup && $('kiosk')) kBadges();
     $('totM').textContent = `B ${r0(m.p)} · W ${r0(m.c)} · T ${r0(m.f)} g`;
     const sc = items.length ? mealScore(m) : null;
@@ -1688,26 +1697,30 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     return m;
   }
   $('addItem').onclick = () => {
-    const box = document.createElement('div'); box.className = 'card'; box.style.marginTop = '8px';
-    box.innerHTML = `<div class="grid2">
-      <label class="pf" style="grid-column:1/-1"><span>Nazwa</span><input type="text" data-k="name" placeholder="np. jabłko"></label>
-      <label class="pf" style="grid-column:1/-1"><span>Kategoria</span><select data-k="cat">${catOptions('inne')}</select></label>
-      <label class="pf"><span>Gramy</span><input type="number" inputmode="numeric" data-k="grams" value="100"></label>
-      <label class="pf"><span>kcal / 100 g</span><input type="number" inputmode="decimal" data-k="kcal"></label>
-      <label class="pf"><span>B / 100 g</span><input type="number" inputmode="decimal" data-k="p" step="0.1" value="0"></label>
-      <label class="pf"><span>W / 100 g</span><input type="number" inputmode="decimal" data-k="c" step="0.1" value="0"></label>
-      <label class="pf"><span>T / 100 g</span><input type="number" inputmode="decimal" data-k="f" step="0.1" value="0"></label>
-      <label class="pf"><span>🍬 / 100 g</span><input type="number" inputmode="decimal" data-k="sug" step="0.1" value="0"></label></div>
-      <div class="row"><button class="btn" data-a="ok">✓</button><button class="btn ghost" data-a="no">✕</button></div>`;
-    $('addItem').after(box); $('addItem').classList.add('hidden');
+    const box = document.createElement('div'); box.className = 'card mform';
+    box.innerHTML = `<b>✍️ Własny produkt</b>
+      <div class="small muted" style="margin:4px 0 10px">Gdy produktu nie ma na liście: przepisz wartości z etykiety opakowania – tabela „wartość odżywcza w 100 g”. Wystarczą nazwa, gramy i kcal.</div>
+      <div class="grid2">
+      <label class="pf" style="grid-column:1/-1"><span>Nazwa</span><input type="text" data-k="name" placeholder="np. baton musli"></label>
+      <label class="pf"><span>Ile zjadłeś (g)</span><input type="number" inputmode="numeric" data-k="grams" value="100"></label>
+      <label class="pf"><span>kcal w 100 g</span><input type="number" inputmode="decimal" data-k="kcal" placeholder="z etykiety"></label></div>
+      <details class="more"><summary>Białko, węglowodany, tłuszcz, cukier (nieobowiązkowo)</summary><div class="grid2" style="margin-top:8px">
+      <label class="pf"><span>Białko w 100 g</span><input type="number" inputmode="decimal" data-k="p" step="0.1" value="0"></label>
+      <label class="pf"><span>Węglowodany w 100 g</span><input type="number" inputmode="decimal" data-k="c" step="0.1" value="0"></label>
+      <label class="pf"><span>Tłuszcz w 100 g</span><input type="number" inputmode="decimal" data-k="f" step="0.1" value="0"></label>
+      <label class="pf"><span>Cukry w 100 g</span><input type="number" inputmode="decimal" data-k="sug" step="0.1" value="0"></label>
+      <label class="pf" style="grid-column:1/-1"><span>Rodzaj</span><select data-k="cat">${catOptions('inne')}</select></label></div></details>
+      <div class="row" style="margin-top:10px"><button class="btn" data-a="ok">✓ Dodaj do posiłku</button><button class="btn ghost" data-a="no">Anuluj</button></div>`;
+    const host = $('manualBox'); host.innerHTML = ''; host.appendChild(box); $('manual').classList.add('hidden');
     const v = k => box.querySelector(`[data-k="${k}"]`).value;
-    box.querySelector('[data-a="no"]').onclick = () => { box.remove(); $('addItem').classList.remove('hidden'); };
+    const close = () => { host.innerHTML = ''; $('manual').classList.remove('hidden'); };
+    box.querySelector('[data-a="no"]').onclick = close;
     box.querySelector('[data-a="ok"]').onclick = () => {
-      if (!v('name') || v('kcal') === '') { toast('✍️ Nazwa i kcal'); return; }
-      items.push({ name:v('name'), cat:v('cat'), grams:Math.max(0,+v('grams')||100), per:{ kcal:(+v('kcal')||0)/100, p:(+v('p')||0)/100, c:(+v('c')||0)/100, f:(+v('f')||0)/100, sug:(+v('sug')||0)/100 } });
-      box.remove(); $('addItem').classList.remove('hidden'); renderItems();
+      if (!v('name').trim() || v('kcal') === '') { toast('✍️ Wpisz nazwę i kcal z etykiety'); return; }
+      if ($('result').classList.contains('hidden')) showResult({ meal_name:'', items:[] });
+      items.push({ name:v('name').trim(), cat:v('cat'), em:'✍️', grams:Math.max(0,+v('grams')||100), per:{ kcal:(+v('kcal')||0)/100, p:(+v('p')||0)/100, c:(+v('c')||0)/100, f:(+v('f')||0)/100, sug:(+v('sug')||0)/100 } });
+      close(); renderItems(); toast('＋ ' + v('name').trim());
     };
-    $('result').classList.remove('hidden');
     box.querySelector('[data-k="name"]').focus();
   };
   $('saveMeal').onclick = async () => {
@@ -1810,7 +1823,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     if (def.juice) return '🍊 Soku max 150 ml dziennie · resztę zastąp wodą';
     if (def.alc) return '💧 Do każdego drinka szklanka wody';
     if (def.k === 'zero') return '💧 Woda gasi pragnienie najlepiej';
-    if (kcal >= 5) return `🫧 Woda z cytryną lub napój zero: −${fmt(kcal)} kcal${sug >= 1 ? `, −${fmt(sug)} g cukru (${fmt(sug/4)} 🧊)` : ''}`;
+    if (kcal >= 5) return `💦 Woda z cytryną lub napój zero: −${fmt(kcal)} kcal${sug >= 1 ? `, −${fmt(sug)} g cukru (${fmt(sug/4)} 🧊)` : ''}`;
     return '💧 Woda to najlepszy wybór';
   }
   async function addDrink(ml){
@@ -2682,7 +2695,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     parts.forEach(pt => { const r = parseChunk(pt); r.out.forEach(x => items.push(x)); if (r.miss.length) miss.push(pt); });
     return { items, miss };
   }
-  const prItem = (pr, g) => ({ name:pr.name, cat:pr.cat, grams:g, per:{ kcal:pr.kcal / 100, p:pr.p / 100, c:pr.c / 100, f:pr.f / 100, sug:(pr.sug || 0) / 100 } });
+  const prItem = (pr, g) => ({ name:pr.name, cat:pr.cat, em:pr.em, grams:g, per:{ kcal:pr.kcal / 100, p:pr.p / 100, c:pr.c / 100, f:pr.f / 100, sug:(pr.sug || 0) / 100 } });
   // zwraca true, gdy coś rozpoznano
   function localAnalyze(desc, lead){
     const st = $('aiStatus'), r = localParse(desc);
@@ -2694,7 +2707,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     items = r.items.map(x => prItem(x.pr, x.g)); renderItems();
     $('aiNotes').innerHTML = '<span class="pill">📖 z listy produktów</span> Ilości są szacunkowe – popraw gramy, jeśli trzeba.' + (r.miss.length ? '<br>❓ Nie znalazłem: ' + esc(r.miss.join(', ')) + ' – dodaj przez „＋ Składnik”.' : '');
     st.innerHTML = lead ? '<span class="muted">' + lead + '</span>' : '';
-    $('manual').classList.add('hidden');
+    
     return true;
   }
   // wyszukiwarka
@@ -2717,7 +2730,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
       const pr = PRODS[+b.dataset.pi];
       if ($('result').classList.contains('hidden')) showResult({ meal_name:'', items:[] });
       items.push(prItem(pr, pr.pg)); renderItems();
-      $('manual').classList.add('hidden'); $('pSearch').value = ''; box.innerHTML = '';
+       $('pSearch').value = ''; box.innerHTML = '';
       toast('＋ ' + pr.name + ' · popraw gramy, jeśli trzeba');
     });
   });
@@ -2752,10 +2765,12 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     if ($('result').classList.contains('hidden')) showResult({ meal_name:'', items:[] });
     const it = items.find(x => x.name === pr.name);
     if (it) it.grams = Math.round(it.grams + (KCOUNT.test(pr.unit) ? pr.g : pr.pg)); else items.push(prItem(pr, pr.pg));
-    renderItems(); $('manual').classList.add('hidden');
+    renderItems(); 
     try { navigator.vibrate && navigator.vibrate(12); } catch {}
   }
-  $('kBar').onclick = () => $('saveMeal').scrollIntoView({ behavior:'smooth', block:'center' });
+  $('kMore').onclick = () => { kGroup = null; renderKiosk(); $('kiosk').closest('.msec').scrollIntoView({ behavior:'smooth', block:'start' }); };
+  $('kDone').onclick = () => $('saveMeal').click();
+  $('moreItem').onclick = () => $('kMore').click();
 
   // ---------- PRZEWODNIK: darmowy klucz Gemini ----------
   function openKeyWiz(){ $('kwStatus').innerHTML = ''; $('kwKey').value = ''; $('keyWizBg').classList.add('open'); }
