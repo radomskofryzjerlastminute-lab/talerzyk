@@ -446,6 +446,13 @@
   .wrow .wn{font-weight:700;font-size:14px;line-height:1.25}
   .wrow .wn small{display:block;font-weight:500;color:var(--muted);font-size:12px}
   .wrow .iconbtn.arm{color:var(--warn);font-weight:800;font-size:13px;width:auto;padding:0 8px}
+  .pic{display:inline-block;line-height:0}
+  .pic svg{width:100%;height:100%}
+  .ktile .ke .pic{width:52px;height:52px;margin:-6px 0 -4px}
+  .item .ie .pic{width:32px;height:32px}
+  .prow{display:flex;align-items:center;gap:10px}
+  .pri2{font-size:24px;width:30px;text-align:center;line-height:1}
+  .pri2 .pic{width:30px;height:30px}
   .mform{margin-top:10px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
   .pres{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .pres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;cursor:pointer}
@@ -856,11 +863,12 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="produkty.js?v=1.7"></script>
-<script src="pamiec.js?v=1.7"></script>
+<script src="ikony.js?v=1.8"></script>
+<script src="produkty.js?v=1.8"></script>
+<script src="pamiec.js?v=1.8"></script>
 <script>
 (() => {
-  const APP_VERSION = '1.7';
+  const APP_VERSION = '1.8';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -1685,7 +1693,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const box = $('items'); box.innerHTML = '';
     items.forEach((it, i) => {
       const row = document.createElement('div'); row.className = 'item';
-      row.innerHTML = `<span class="ie">${it.em || (FOOD[it.cat] || FOOD.inne).i}</span><span class="nm"></span>
+      row.innerHTML = `<span class="ie">${picon(it.em || (FOOD[it.cat] || FOOD.inne).i)}</span><span class="nm"></span>
         <label class="grw"><input type="number" class="gr" inputmode="numeric" min="0" aria-label="Gramy"><span>g</span></label>
         <div class="k"></div><button class="iconbtn" aria-label="Usuń produkt">✕</button><div class="sub"></div>`;
       const gr = row.querySelector('.gr'), k = row.querySelector('.k'), sub = row.querySelector('.sub');
@@ -2771,7 +2779,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   const portTxt = pr => (pr.pg === pr.g ? '1 ' + pr.unit : pr.unit === 'szt.' ? Math.round(pr.pg / pr.g) + ' szt.' : 'porcja') + ' · ' + fmt(pr.pg) + ' g';
   $('pSearch').addEventListener('input', () => {
     const L = searchProds($('pSearch').value), box = $('pRes');
-    box.innerHTML = L.map(pr => `<button type="button" data-pi="${pr.i}"><span>${FOOD[pr.cat].i} ${esc(pr.name)}<small>${portTxt(pr)}</small></span><b>${fmt(pr.kcal * pr.pg / 100)} kcal</b></button>`).join('')
+    box.innerHTML = L.map(pr => `<button type="button" data-pi="${pr.i}"><span class="prow"><span class="pri2">${picon(pr.em)}</span><span>${esc(pr.name)}<small>${portTxt(pr)}</small></span></span><b>${fmt(pr.kcal * pr.pg / 100)} kcal</b></button>`).join('')
       + ($('pSearch').value.trim().length >= 3 && !L.length ? '<div class="small muted">Brak na liście – dodaj przez „✍️ Wpisz ręcznie”.</div>' : '');
     box.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => {
       const pr = PRODS[+b.dataset.pi];
@@ -2796,6 +2804,8 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
 
   // ---------- KASA SAMOOBSŁUGOWA: kategorie → produkty (bez AI) ----------
   const GRUPY = (window.GRUPY || []).filter(g => PRODS.some(p => p.grp === g[0]));
+  // ikona produktu: emoji albo własny rysunek (ikony.js)
+  const picon = em => { em = String(em || '🍽️'); if (em.slice(0, 4) === 'svg:' && window.TICON) { const v = window.TICON(em.slice(4)); if (v) return '<span class="pic">' + v + '</span>'; } return esc(em.slice(0, 4) === 'svg:' ? '🍽️' : em); };
   let kGroup = null;
   const KCOUNT = /^(szt\.|kromka|plaster|łyżka|łyżeczka|kawałek|gałka|rząd|miarka|połówka|puszka|kubek|szklanka|butelka|kieliszek|opak\.|kiść|talerz|miska)$/;
   function renderKiosk(){
@@ -2807,7 +2817,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     }
     const g = GRUPY.find(x => x[0] === kGroup) || ['', '', ''];
     box.innerHTML = `<div class="khead"><button type="button" class="btn ghost" id="kBack">‹ Kategorie</button><b>${g[2]} ${esc(g[1])}</b></div><div class="kgrid">` +
-      PRODS.filter(p => p.grp === kGroup).map(pr => `<button type="button" class="ktile" data-pi="${pr.i}"><span class="kb"></span><span class="ke">${pr.em}</span><span class="kn">${esc(pr.name)}</span><small>${esc(portTxt(pr).split(' · ')[0])} · ${fmt(pr.kcal * pr.pg / 100)} kcal</small></button>`).join('') + '</div>' +
+      PRODS.filter(p => p.grp === kGroup).map(pr => `<button type="button" class="ktile" data-pi="${pr.i}"><span class="kb"></span><span class="ke">${picon(pr.em)}</span><span class="kn">${esc(pr.name)}</span><small>${esc(portTxt(pr).split(' · ')[0])} · ${fmt(pr.kcal * pr.pg / 100)} kcal</small></button>`).join('') + '</div>' +
       '<div class="small muted" style="margin-top:6px">Dotknij, aby dodać porcję. Każde kolejne dotknięcie dokłada sztukę lub porcję – gramy poprawisz niżej.</div>';
     $('kBack').onclick = () => { kGroup = null; renderKiosk(); };
     box.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => kAdd(PRODS[+b.dataset.pi]));
