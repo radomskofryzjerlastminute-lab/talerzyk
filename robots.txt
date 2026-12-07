@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://talerzyk.radomskolastminute.pl/sitemap.xml

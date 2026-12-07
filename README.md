@@ -1,0 +1,58 @@
+# Talerzyk 1.0
+
+Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
+Adres: **https://talerzyk.radomskolastminute.pl/**
+
+## Co jest w środku
+- 🍽️ kalorie, białko, węglowodany i tłuszcz ze zdjęcia, z głosu albo wpisane ręcznie (AI: Gemini lub Claude);
+- 💧 płyny, 👟 kroki, 🏋️ trening, ⚖️ waga z trendem, 🌙 przerwa nocna, 🥦 jakość jedzenia, historia;
+- 📤 nowa zakładka **Poleć**: Udostępnij, Facebook, Messenger, WhatsApp, kopiuj link, kod QR, ☕ Postaw kawę, odnośniki do „Kiedy wywóz?” i „Wydarzeń”;
+- 👋 powitanie dla nowych osób (np. z Facebooka) i opis prywatności;
+- podgląd linku na Facebooku (grafika `og-grafika.png`, tytuł i opis);
+- instalacja na telefonie (PWA), działanie offline, skróty z ikony „Dodaj posiłek” i „Dodaj wodę”.
+
+Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocnej ustawia się teraz w Profilu, import przyjmuje też kopię z aplikacji „Nawyki i Talerz”.
+
+## Uruchomienie (GitHub Pages + subdomena, tak jak smieci i wydarzenia)
+1. Na tym samym koncie GitHub, na którym są `smieci` i `wydarzenia`, utwórz repozytorium `talerzyk` (Public).
+2. Wgraj **wszystkie pliki z tego folderu** do głównego folderu repozytorium (razem z plikiem `CNAME`).
+3. Settings → Pages → Source: „Deploy from a branch”, gałąź `main`, folder `/ (root)` → Save.
+4. U operatora domeny `radomskolastminute.pl` dodaj rekord DNS – taki sam jak dla `smieci`:
+   - typ **CNAME**, nazwa **talerzyk**, wartość **NAZWA-KONTA.github.io** (nazwa Twojego konta GitHub).
+5. Po kilku-kilkunastu minutach: Settings → Pages → Custom domain powinno pokazać `talerzyk.radomskolastminute.pl` → zaznacz **Enforce HTTPS**.
+
+Jeśli wolisz inny adres (np. `kalorie.radomskolastminute.pl`), zmień go w pliku `CNAME`, w `index.html` (szukaj `talerzyk.radomskolastminute.pl` – 4 miejsca: znaczniki og i `SHARE_URL`), w `robots.txt`, `sitemap.xml` i wygeneruj nowy `qr.png`.
+
+## Facebook
+1. Po uruchomieniu wklej adres w **Sharing Debugger**: https://developers.facebook.com/tools/debug/ → „Scrape Again”. Facebook pobierze grafikę i opis.
+2. Do posta dołącz grafikę `post-facebook-1080.png` (jest obok paczki) albo po prostu wklej link – podgląd zrobi się sam.
+3. Przykładowy post:
+
+> 🍽️ **Talerzyk** – zrób zdjęcie talerza, a kalorie policzą się same.
+> Do tego woda, kroki, waga i dzienny limit na odchudzanie. Za darmo, bez konta i bez reklam – wszystko zostaje w Twoim telefonie.
+> 👉 talerzyk.radomskolastminute.pl
+> Działa w przeglądarce, a jednym dotknięciem dodasz go do ekranu telefonu jak zwykłą aplikację.
+
+Uwaga: osoby otwierające link w aplikacji Facebook widzą go w przeglądarce Facebooka. Talerzyk pokazuje im wtedy w Profilu przycisk „Otwórz w Chrome”, bo zainstalować aplikację da się tylko w Chrome lub Safari.
+
+## Klucz AI
+Liczenie ze zdjęć wymaga klucza AI, który każdy wkleja u siebie (Profil → 📸 Rozpoznawanie zdjęć). Darmowy klucz Gemini zakłada się w 2 minuty kontem Google. Bez klucza można wpisywać posiłki ręcznie. Klucze zostają w telefonie użytkownika – nigdy nie wpisuj klucza do plików w repozytorium.
+
+## Twoje własne dane z „Nawyki i Talerz”
+Nowy adres to osobna pamięć przeglądarki, więc dane nie przejdą same. Przenosisz je tak:
+1. W starej aplikacji: Więcej → Kopie i dane → **📦 Pełna kopia ze zdjęciami** (albo w zakładce Jedzenie → Profil → Zapisz kopię).
+2. W Talerzyku: Profil → 💾 Kopia danych → **⬆️ Wczytaj** i wybierz ten plik.
+Przejdą profil, wszystkie dni z posiłkami i napojami, waga, ulubione, zdjęcia posiłków, wygląd i cel postu. Klucz AI wklej ponownie.
+
+Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedzielone z innymi aplikacjami.
+
+## Aktualizacje
+Po wgraniu nowych plików podbij `APP_VERSION` w `index.html` i `VERSION` w `sw.js`. Telefony pobiorą nową wersję przy najbliższym otwarciu.
+
+## Pliki
+- `index.html` – cała aplikacja;
+- `pamiec.js` – zdjęcia posiłków w IndexedDB;
+- `sw.js` – działanie offline;
+- `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `favicon.svg` – instalacja i ikony;
+- `og-grafika.png` – podgląd linku na Facebooku; `qr.png` – kod QR w zakładce Poleć;
+- `CNAME` – adres talerzyk.radomskolastminute.pl dla GitHub Pages; `robots.txt`, `sitemap.xml`.
