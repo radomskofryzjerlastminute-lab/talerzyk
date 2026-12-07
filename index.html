@@ -410,6 +410,25 @@
   #updBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;max-width:536px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:700;font-size:14px}
   #updBar .btn{padding:8px 14px}
   .psearch{margin-top:8px}
+  .msec{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+  .mhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+  .mhead b{font-size:16px}
+  .mhead a{color:var(--accent);font-weight:700}
+  .kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ktile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:96px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:center;box-shadow:var(--shadow)}
+  .ktile:active{transform:scale(.97)}
+  .ktile .ke{font-size:34px;line-height:1.1}
+  .ktile .kn{font-size:12.5px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ktile small{font-size:11px;color:var(--muted);font-weight:600}
+  .ktile.kgrp{min-height:92px;justify-content:center;background:var(--accent-soft)}
+  .ktile.kgrp .kn{color:var(--accent);font-size:13px}
+  .ktile.on{border:2px solid var(--accent);background:var(--accent-soft)}
+  .ktile .kb{position:absolute;top:4px;right:4px;font-size:10.5px;font-weight:800;color:#fff;background:var(--accent);border-radius:8px;padding:1px 5px}
+  .ktile .kb:empty{display:none}
+  .khead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .khead .btn{padding:7px 12px}
+  .kbar{position:sticky;bottom:0;z-index:3;width:100%;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 14px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+  .kbar b{color:var(--accent-soft)}
   .pres{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .pres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;cursor:pointer}
   .pres button small{display:block;color:var(--muted);font-weight:500;font-size:12px}
@@ -741,21 +760,30 @@
         <span class="qport" id="qPort">Porcja <button type="button" data-m="0.5">½</button><button type="button" data-m="1" class="on">1</button><button type="button" data-m="1.5">1½</button><button type="button" data-m="2">2</button></span></div>
       <div class="qlist" id="qList"></div>
     </div>
-    <div class="pick">
-      <label class="picktile" id="drop" for="photo">
-        <div id="dropTxt"><div class="pi">📷</div><b>Zdjęcie</b></div>
-        <img id="preview" class="hidden" alt="Podgląd posiłku">
-      </label>
-      <button class="picktile" id="micBtn" type="button"><div class="pi" id="micIcon">🎤</div><b id="micLabel">Powiedz</b></button>
-    </div>
-    <input type="file" id="photo" accept="image/*" capture="environment" class="hidden">
-    <div class="row" style="margin-top:8px">
-      <input id="hint" type="text" enterkeyhint="send" placeholder="💬 np. 2 jajka, kromka chleba, kawa z mlekiem">
-      <button class="btn" id="analyze" disabled aria-label="Policz">➜</button>
-    </div>
-    <div class="psearch"><input id="pSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 Szukaj na liście produktów, np. jogurt, schabowy"><div id="pRes" class="pres"></div></div>
-    <div id="aiStatus" class="small" style="margin-top:8px"></div>
-    <button class="btn ghost block" id="manual" style="margin-top:8px">✍️ Wpisz ręcznie</button>
+    <section class="msec">
+      <div class="mhead"><b>🤖 Z AI</b><span class="small" id="aiBadge"></span></div>
+      <div class="small muted" style="margin:-2px 0 8px">Zrób zdjęcie, powiedz albo napisz, co jesz – resztę policzy sztuczna inteligencja.</div>
+      <div class="pick">
+        <label class="picktile" id="drop" for="photo">
+          <div id="dropTxt"><div class="pi">📷</div><b>Zdjęcie</b></div>
+          <img id="preview" class="hidden" alt="Podgląd posiłku">
+        </label>
+        <button class="picktile" id="micBtn" type="button"><div class="pi" id="micIcon">🎤</div><b id="micLabel">Powiedz</b></button>
+      </div>
+      <input type="file" id="photo" accept="image/*" capture="environment" class="hidden">
+      <div class="row" style="margin-top:8px">
+        <input id="hint" type="text" enterkeyhint="send" placeholder="💬 np. 2 jajka, kromka chleba, kawa z mlekiem">
+        <button class="btn" id="analyze" disabled aria-label="Policz">➜</button>
+      </div>
+      <div id="aiStatus" class="small" style="margin-top:8px"></div>
+    </section>
+
+    <section class="msec">
+      <div class="mhead"><b>🛒 Bez AI</b><span class="small muted">wybierz jak w kasie samoobsługowej</span></div>
+      <div id="kiosk"></div>
+      <div class="psearch"><input id="pSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 Szukaj produktu, np. jogurt, schabowy"><div id="pRes" class="pres"></div></div>
+      <button class="btn ghost block" id="manual" style="margin-top:8px">✍️ Wpisz ręcznie (własny produkt)</button>
+    </section>
 
     <div id="result" class="hidden" style="margin-top:12px">
       <input id="mealName" type="text" placeholder="Nazwa posiłku">
@@ -766,6 +794,7 @@
       <div id="aiNotes" class="small" style="margin-top:6px"></div>
       <button class="btn block" id="saveMeal" style="margin-top:12px">✓ Zapisz</button>
     </div>
+    <button type="button" class="kbar hidden" id="kBar"><span>🧾 <span id="kBarN"></span></span><b id="kBarK"></b><span>Zapisz ↓</span></button>
   </div>
 </div>
 
@@ -805,11 +834,11 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="produkty.js?v=1.2"></script>
-<script src="pamiec.js?v=1.2"></script>
+<script src="produkty.js?v=1.3"></script>
+<script src="pamiec.js?v=1.3"></script>
 <script>
 (() => {
-  const APP_VERSION = '1.2';
+  const APP_VERSION = '1.3';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -1464,7 +1493,11 @@
     $('manual').classList.remove('hidden'); document.querySelectorAll('#result .card').forEach(n => n.remove()); $('addItem').classList.remove('hidden');
     qMult = 1; document.querySelectorAll('#qPort button').forEach(x => x.classList.toggle('on', x.dataset.m === '1')); renderQuick();
     $('pSearch').value = ''; $('pRes').innerHTML = '';
-    if (!hasAnyKey(aiCfg())) { $('aiStatus').innerHTML = '<span class="muted">💡 Wpisz, co jesz (np. „2 jajka, kromka chleba z masłem”) i dotknij ➜ albo wyszukaj produkt. <a href="#" data-kw>📸 Liczenie ze zdjęć – włącz</a></span>'; bindKw($('aiStatus')); }
+    const hasKey = hasAnyKey(aiCfg());
+    $('aiBadge').innerHTML = hasKey ? '<span class="status-ok">✓ włączone</span>' : '<a href="#" data-kw>🔑 włącz za darmo (2 min)</a>';
+    if (!hasKey) $('aiStatus').innerHTML = '<span class="muted">Bez klucza AI opis i mowę policzę z listy produktów. Zdjęcia wymagają klucza.</span>';
+    bindKw($('aiBadge'));
+    kGroup = null; renderKiosk(); renderTotals();
     $('sheetBg').classList.add('open');
   }
   function closeSheet(){ if (aiAbort) aiAbort.abort(); stopMic(true); $('sheetBg').classList.remove('open'); }
@@ -1646,6 +1679,8 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   function renderTotals(){
     const m = currentMeal();
     $('totK').textContent = fmt(m.kcal) + ' kcal';
+    const kb = $('kBar'); if (kb) { kb.classList.toggle('hidden', !items.length); $('kBarN').textContent = items.length + ' ' + (items.length === 1 ? 'pozycja' : items.length < 5 ? 'pozycje' : 'pozycji'); $('kBarK').textContent = fmt(m.kcal) + ' kcal'; }
+    if (kGroup && $('kiosk')) kBadges();
     $('totM').textContent = `B ${r0(m.p)} · W ${r0(m.c)} · T ${r0(m.f)} g`;
     const sc = items.length ? mealScore(m) : null;
     const sw = sc && sc <= 2 ? mealSwap(m) : '';
@@ -2593,7 +2628,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   const PSTOP = new Set(['z','ze','i','w','na','do','oraz','bez','po','od','lub','albo','okolo','troche','plus','tego','jak','dla','moj','moja']);
   const ptoks = s => pnorm(s).split(/[\s,.]+/).filter(w => w.length >= 3 && !PSTOP.has(w));
   const PRODS = (window.PRODUKTY || []).map((r, i) => ({ i, name:r[0], cat:FOOD[r[1]] ? r[1] : 'inne', kcal:r[2], p:r[3], c:r[4], f:r[5], sug:r[6], g:r[7], unit:r[8], pg:r[10] || r[7],
-    al:[r[0]].concat(String(r[9] || '').split('|')).map(ptoks).filter(a => a.length) }));
+    al:[r[0]].concat(String(r[9] || '').split('|')).map(ptoks).filter(a => a.length), grp:r[11] || 'dania', em:r[12] || FOOD[r[1]] && FOOD[r[1]].i || '🍽️' }));
   // wspólny początek słów (odmiana: jajko/jajka, chleb/chleba)
   function tmatch(a, b){ let n = 0; const L = Math.min(a.length, b.length); while (n < L && a[n] === b[n]) n++; return n >= Math.min(4, a.length, b.length) && n >= 3 ? n : 0; }
   // najlepszy produkt dla słów użytkownika: wszystkie słowa nazwy/synonimu muszą pasować
@@ -2686,6 +2721,41 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
       toast('＋ ' + pr.name + ' · popraw gramy, jeśli trzeba');
     });
   });
+
+
+  // ---------- KASA SAMOOBSŁUGOWA: kategorie → produkty (bez AI) ----------
+  const GRUPY = (window.GRUPY || []).filter(g => PRODS.some(p => p.grp === g[0]));
+  let kGroup = null;
+  const KCOUNT = /^(szt\.|kromka|plaster|łyżka|łyżeczka|kawałek|gałka|rząd|miarka|połówka|puszka|kubek|szklanka|butelka|kieliszek|opak\.|kiść|talerz|miska)$/;
+  function renderKiosk(){
+    const box = $('kiosk'); if (!box) return;
+    if (!kGroup) {
+      box.innerHTML = '<div class="kgrid">' + GRUPY.map(g => `<button type="button" class="ktile kgrp" data-g="${g[0]}"><span class="ke">${g[2]}</span><span class="kn">${esc(g[1])}</span></button>`).join('') + '</div>';
+      box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { kGroup = b.dataset.g; renderKiosk(); });
+      return;
+    }
+    const g = GRUPY.find(x => x[0] === kGroup) || ['', '', ''];
+    box.innerHTML = `<div class="khead"><button type="button" class="btn ghost" id="kBack">‹ Kategorie</button><b>${g[2]} ${esc(g[1])}</b></div><div class="kgrid">` +
+      PRODS.filter(p => p.grp === kGroup).map(pr => `<button type="button" class="ktile" data-pi="${pr.i}"><span class="kb"></span><span class="ke">${pr.em}</span><span class="kn">${esc(pr.name)}</span><small>${esc(portTxt(pr).split(' · ')[0])} · ${fmt(pr.kcal * pr.pg / 100)} kcal</small></button>`).join('') + '</div>' +
+      '<div class="small muted" style="margin-top:6px">Dotknij, aby dodać porcję. Każde kolejne dotknięcie dokłada sztukę lub porcję – gramy poprawisz niżej.</div>';
+    $('kBack').onclick = () => { kGroup = null; renderKiosk(); };
+    box.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => kAdd(PRODS[+b.dataset.pi]));
+    kBadges();
+  }
+  function kBadges(){
+    document.querySelectorAll('#kiosk [data-pi]').forEach(b => {
+      const it = items.find(x => x.name === PRODS[+b.dataset.pi].name);
+      b.classList.toggle('on', !!it); b.querySelector('.kb').textContent = it ? '✓ ' + fmt(it.grams) + ' g' : '';
+    });
+  }
+  function kAdd(pr){
+    if ($('result').classList.contains('hidden')) showResult({ meal_name:'', items:[] });
+    const it = items.find(x => x.name === pr.name);
+    if (it) it.grams = Math.round(it.grams + (KCOUNT.test(pr.unit) ? pr.g : pr.pg)); else items.push(prItem(pr, pr.pg));
+    renderItems(); $('manual').classList.add('hidden');
+    try { navigator.vibrate && navigator.vibrate(12); } catch {}
+  }
+  $('kBar').onclick = () => $('saveMeal').scrollIntoView({ behavior:'smooth', block:'center' });
 
   // ---------- PRZEWODNIK: darmowy klucz Gemini ----------
   function openKeyWiz(){ $('kwStatus').innerHTML = ''; $('kwKey').value = ''; $('keyWizBg').classList.add('open'); }

@@ -1,4 +1,4 @@
-# Talerzyk 1.2
+# Talerzyk 1.3
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -12,6 +12,14 @@ Adres: **https://talerzyk.radomskolastminute.pl/**
 - instalacja na telefonie (PWA), działanie offline, skróty z ikony „Dodaj posiłek” i „Dodaj wodę”.
 
 Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocnej ustawia się teraz w Profilu, import przyjmuje też kopię z aplikacji „Nawyki i Talerz”.
+
+## Nowości w 1.3: kasa samoobsługowa
+- Okno „Nowy posiłek” ma dwie części:
+  - **🤖 Z AI**: zdjęcie, mowa i opis słowami. Bez klucza zdjęcia nie działają, a opis i mowa liczą się z listy produktów.
+  - **🛒 Bez AI**: wybór jak w kasie w dyskoncie, wyszukiwarka i wpisywanie ręczne.
+- Kasa: 15 kategorii z dużymi ikonami (pieczywo, warzywa, owoce, mięso, wędliny, ryby, nabiał, dania obiadowe, zupy, fast food, słodycze, przekąski, napoje…). Po dotknięciu kategorii widać kafelki produktów z kaloriami porcji.
+- Dotknięcie produktu dodaje porcję, a każde kolejne dokłada sztukę lub porcję. Na kafelku pojawia się „✓ 240 g”, a na dole okna czarny pasek z liczbą pozycji i sumą kalorii, który przewija do „Zapisz”.
+- Grupę i ikonę produktu ustawisz w `produkty.js` (dwa ostatnie pola wiersza); lista kategorii jest w `window.GRUPY` na początku pliku.
 
 ## Nowości w 1.1
 - **Liczenie bez klucza AI**: wbudowana lista ponad 200 polskich produktów i dań (`produkty.js`).
@@ -64,6 +72,7 @@ Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedz
 Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
 
 ## Historia wersji
+- **1.3** – okno posiłku w dwóch częściach: „Z AI” i „Bez AI”; wybór jak w kasie samoobsługowej (15 kategorii z ikonami → kafelki produktów, kolejne dotknięcie dokłada porcję, pasek z sumą na dole).
 - **1.2** – aplikacja aktualizuje się sama, numer wersji w `version.json`, przycisk „Sprawdź aktualizację”.
 - **1.1** – liczenie kalorii bez klucza (lista ponad 200 produktów, wyszukiwarka, opis słowami), przewodnik „darmowy klucz w 2 minuty”.
 - **1.0** – pierwsza wersja Talerzyka: osobna aplikacja na talerzyk.radomskolastminute.pl, zakładka Poleć, podgląd na Facebooku.
