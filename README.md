@@ -1,4 +1,4 @@
-# Talerzyk 1.5
+# Talerzyk 1.6
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -72,6 +72,7 @@ Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedz
 Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
 
 ## Historia wersji
+- **1.6** – napoje dodane w oknie posiłku (z kasy, z opisu i ze zdjęcia AI) trafiają do karty Płyny i na wykres; kalorie napojów liczą się raz. Kawa, tak jak alkohol, jest widoczna w Płynach, ale nie liczy się do celu wody ani do wykresu nawodnienia.
 - **1.5** – pod listą produktów przycisk „➕ Dodaj kolejny produkt do posiłku” (wraca do wyboru produktów); ikony, które na Windows 10 i starszych telefonach wyświetlały się jako prostokąty (tortilla, fasola, groszek, borówki, papryka, oliwa, buraki, woda gazowana), zamienione na obsługiwane.
 - **1.4** – „🧾 Twój posiłek” jak paragon (ikona, nazwa, gramy); na dole przyciski „➕ Dodaj kolejny produkt” i „✓ Zakończ posiłek”; usunięty niejasny „＋ Składnik”; „Własny produkt – przepisz z etykiety” z opisem, co wpisać.
 - **1.3** – okno posiłku w dwóch częściach: „Z AI” i „Bez AI”; wybór jak w kasie samoobsługowej (15 kategorii z ikonami → kafelki produktów, kolejne dotknięcie dokłada porcję, pasek z sumą na dole).

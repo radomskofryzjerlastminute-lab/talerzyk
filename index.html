@@ -847,11 +847,11 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="produkty.js?v=1.5"></script>
-<script src="pamiec.js?v=1.5"></script>
+<script src="produkty.js?v=1.6"></script>
+<script src="pamiec.js?v=1.6"></script>
 <script>
 (() => {
-  const APP_VERSION = '1.5';
+  const APP_VERSION = '1.6';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -907,7 +907,7 @@
     { k:'woda',   i:'💧', n:'Woda',      t:5 },
     { k:'gaz',    i:'💦', n:'Gazowana',  t:5 },
     { k:'herbata',i:'🍵', n:'Herbata',   t:4, full:'Herbata bez cukru' },
-    { k:'kawa',   i:'☕', n:'Kawa',      t:4, kcal:2, full:'Kawa bez cukru' },
+    { k:'kawa',   i:'☕', n:'Kawa',      t:4, kcal:2, nohyd:true, full:'Kawa bez cukru (nie liczy się do nawodnienia)' },
     { k:'mleko',  i:'🥛', n:'Mleko',     t:3, kcal:50, full:'Mleko, kefir, napój roślinny' },
     { k:'sok',    i:'🍊', n:'Sok 100%',  t:3, kcal:45, sug:9, juice:true },
     { k:'zero',   i:'🥤', n:'Zero',      t:2, full:'Napój zero (słodzik)' },
@@ -915,8 +915,15 @@
     { k:'nektar', i:'🧃', n:'Nektar',    t:1, kcal:50, sug:11, full:'Nektar, napój owocowy' },
     { k:'energ',  i:'⚡', n:'Energetyk', t:1, kcal:45, sug:11 },
     { k:'piwo',   i:'🍺', n:'Piwo',      t:1, kcal:43, alc:true },
-    { k:'wino',   i:'🍷', n:'Wino',      t:1, kcal:83, alc:true }
+    { k:'wino',   i:'🍷', n:'Wino',      t:1, kcal:83, alc:true },
+    // rodzaje używane przy napojach dodanych w oknie posiłku (nie ma ich na liście wyboru w karcie Płyny)
+    { k:'kawam',  i:'☕', n:'Kawa z mlekiem', t:3, kcal:25, nohyd:true, hide:true },
+    { k:'latte',  i:'☕', n:'Latte / cappuccino', t:3, kcal:45, nohyd:true, hide:true },
+    { k:'herbcuk',i:'🍵', n:'Herbata z cukrem', t:2, kcal:16, sug:4, hide:true },
+    { k:'kakao',  i:'☕', n:'Kakao', t:2, kcal:80, sug:6, hide:true },
+    { k:'wodka',  i:'🥃', n:'Mocny alkohol', t:1, kcal:230, alc:true, hide:true }
   ];
+  const noHyd = def => !!(def.alc || def.nohyd);
   const customTier = d => d.alc ? 1 : (d.sug >= 2.5 ? 1 : d.sug > 0 ? 2 : (d.kcal > 20 ? 3 : 4));
   function drinkDef(k){
     const b = DRINKS.find(d => d.k === k); if (b) return b;
@@ -970,7 +977,7 @@
       const def = drinkDef(x.type || 'woda'), v = +x.ml || 0;
       let t = def.t;
       if (def.juice) { t = juice + v <= 150 ? 3 : 1; juice += v; }
-      total += v; if (!def.alc) ml += v;
+      total += v; if (!noHyd(def)) ml += v;
       kcal += (def.kcal || 0) * v / 100; sug += (def.sug || 0) * v / 100;
       if (t >= 4) good += v;
       byTier[t] += v;
@@ -1673,7 +1680,8 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
         <div class="k"></div><button class="iconbtn" aria-label="Usuń produkt">✕</button><div class="sub"></div>`;
       const gr = row.querySelector('.gr'), k = row.querySelector('.k'), sub = row.querySelector('.sub');
       row.querySelector('.nm').textContent = it.name; gr.value = it.grams;
-      const upd = () => { const v = itemVals(it); k.textContent = fmt(v.kcal) + ' kcal'; sub.textContent = `B ${fmt1(v.p)} · W ${fmt1(v.c)} · T ${fmt1(v.f)} g${v.sug >= 1 ? ` · 🍬 ${fmt(v.sug)} g` : ''}`; renderTotals(); };
+      const dk = drinkKeyOf(it), dd = dk && drinkDef(dk);
+      const upd = () => { const v = itemVals(it); k.textContent = fmt(v.kcal) + ' kcal'; sub.textContent = dd ? (noHyd(dd) ? '💧 trafi do Płynów · nie liczy się do nawodnienia' : '💧 trafi do Płynów i do celu wody') : `B ${fmt1(v.p)} · W ${fmt1(v.c)} · T ${fmt1(v.f)} g${v.sug >= 1 ? ` · 🍬 ${fmt(v.sug)} g` : ''}`; renderTotals(); };
       gr.oninput = () => { it.grams = Math.max(0, +gr.value || 0); upd(); };
       row.querySelector('.iconbtn').onclick = () => { items.splice(i,1); renderItems(); if (!items.length) $('result').classList.add('hidden'); };
       box.appendChild(row); upd();
@@ -1718,22 +1726,30 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     box.querySelector('[data-a="ok"]').onclick = () => {
       if (!v('name').trim() || v('kcal') === '') { toast('✍️ Wpisz nazwę i kcal z etykiety'); return; }
       if ($('result').classList.contains('hidden')) showResult({ meal_name:'', items:[] });
-      items.push({ name:v('name').trim(), cat:v('cat'), em:'✍️', grams:Math.max(0,+v('grams')||100), per:{ kcal:(+v('kcal')||0)/100, p:(+v('p')||0)/100, c:(+v('c')||0)/100, f:(+v('f')||0)/100, sug:(+v('sug')||0)/100 } });
+      items.push({ name:v('name').trim(), cat:v('cat'), em:'✍️', dk:null, grams:Math.max(0,+v('grams')||100), per:{ kcal:(+v('kcal')||0)/100, p:(+v('p')||0)/100, c:(+v('c')||0)/100, f:(+v('f')||0)/100, sug:(+v('sug')||0)/100 } });
       close(); renderItems(); toast('＋ ' + v('name').trim());
     };
     box.querySelector('[data-k="name"]').focus();
   };
   $('saveMeal').onclick = async () => {
-    if (!items.length) { toast('＋ Dodaj składnik'); return; }
-    const m = renderTotals(), now = new Date();
-    const meal = { id:uid(), time:`${pad(now.getHours())}:${pad(now.getMinutes())}`,
-      name:$('mealName').value.trim() || items.map(i=>i.name).slice(0,2).join(', '),
-      kcal:r0(m.kcal), p:r1(m.p), c:r1(m.c), f:r1(m.f), items:m.items, thumb:thumb || null };
-    day.meals.push(meal);
+    if (!items.length) { toast('＋ Dodaj produkt'); return; }
+    const now = new Date(), tm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const all = items, drinks = [], food = [];
+    all.forEach(it => { const dk = drinkKeyOf(it); if (dk && it.grams > 0) drinks.push({ t:tm, ml:Math.round(it.grams), type:dk }); else food.push(it); });
+    let meal = null;
+    if (food.length) {
+      items = food; const m = currentMeal(); items = all;
+      meal = { id:uid(), time:tm, name:$('mealName').value.trim() || food.map(i=>i.name).slice(0,2).join(', '),
+        kcal:r0(m.kcal), p:r1(m.p), c:r1(m.c), f:r1(m.f), items:m.items, thumb:thumb || null };
+      day.meals.push(meal);
+    }
+    if (drinks.length) { day.drinks.push(...drinks); day.drinks.sort((a, b) => a.t.localeCompare(b.t)); lastNotified = null; }
     $('saveMeal').disabled = true; await saveDay(); $('saveMeal').disabled = false;
     closeSheet(); renderToday();
-    const sc = mealScore(meal);
-    toast(sc >= 4 ? `${'🌟'} +${fmt(meal.kcal)} kcal · świetny wybór!` : `+${fmt(meal.kcal)} kcal`);
+    const ml = drinks.reduce((s, d) => s + (noHyd(drinkDef(d.type)) ? 0 : d.ml), 0), dk = drinks.reduce((s, d) => s + (drinkDef(d.type).kcal || 0) * d.ml / 100, 0);
+    const dTxt = drinks.length ? ' · 💧 ' + (ml ? '+' + fmt(ml) + ' ml do płynów' : 'napoje w Płynach') : '';
+    if (meal) { const sc = mealScore(meal); toast((sc >= 4 ? `🌟 +${fmt(meal.kcal + dk)} kcal · świetny wybór!` : `+${fmt(meal.kcal + dk)} kcal`) + dTxt); }
+    else toast(`+${fmt(dk)} kcal` + dTxt);
   };
 
   // ---------- PŁYNY ----------
@@ -1769,7 +1785,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   let selDrink = 'woda';
   function renderDrinkChips(){
     const box = $('drinkChips');
-    box.innerHTML = allDrinks().map(d => `<button class="dchip${d.k === selDrink ? ' on' : ''}" data-k="${esc(d.k)}" role="radio" aria-checked="${d.k === selDrink}" title="${esc(d.full || d.n)} · ${TIER_NAME[d.t]}"><span class="di">${d.i}</span><span class="dn">${esc(d.n)}</span>${dot(d.t)}</button>`).join('')
+    box.innerHTML = allDrinks().filter(d => !d.hide || d.k === selDrink).map(d => `<button class="dchip${d.k === selDrink ? ' on' : ''}" data-k="${esc(d.k)}" role="radio" aria-checked="${d.k === selDrink}" title="${esc(d.full || d.n)} · ${TIER_NAME[d.t]}"><span class="di">${d.i}</span><span class="dn">${esc(d.n)}</span>${dot(d.t)}</button>`).join('')
       + `<button class="dchip add" id="dchipAdd" title="Własny napój"><span class="di">＋</span><span class="dn">Inny</span></button>`;
     box.querySelectorAll('.dchip[data-k]').forEach(b => b.onclick = () => { selDrink = b.dataset.k; renderDrinkChips(); });
     $('dchipAdd').onclick = openDrinkSheet;
@@ -1782,7 +1798,8 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     $('wDrunk').textContent = fmt(d); $('wGoal').textContent = fmt(g);
     $('wFill').style.height = Math.min(100, d / g * 100) + '%';
     const left = Math.max(0, g - d);
-    $('wSub').textContent = left ? `zostało ${fmt(left)} ml` : '🎉 cel osiągnięty';
+    const skip = ds.total - d;
+    $('wSub').textContent = (left ? `zostało ${fmt(left)} ml` : '🎉 cel osiągnięty') + (skip > 0 ? ` · ☕🍺 ${fmt(skip)} ml kawy i alkoholu nie liczę` : '');
     $('wUndo').style.visibility = day.drinks.length ? 'visible' : 'hidden';
     // skład napojów
     $('wMix').innerHTML = ds.total ? `<div class="mixbar">${[5,4,3,2,1].map(t => ds.byTier[t] ? `<i style="width:${ds.byTier[t]/ds.total*100}%;background:${TIER_COL[t]}" title="${TIER_NAME[t]}: ${fmt(ds.byTier[t])} ml"></i>` : '').join('')}</div>` : '';
@@ -1822,6 +1839,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const kcal = (def.kcal || 0) * ml / 100, sug = (def.sug || 0) * ml / 100;
     if (def.juice) return '🍊 Soku max 150 ml dziennie · resztę zastąp wodą';
     if (def.alc) return '💧 Do każdego drinka szklanka wody';
+    if (def.nohyd) return '☕ Kawa nie liczy się do nawodnienia – popij ją szklanką wody';
     if (def.k === 'zero') return '💧 Woda gasi pragnienie najlepiej';
     if (kcal >= 5) return `💦 Woda z cytryną lub napój zero: −${fmt(kcal)} kcal${sug >= 1 ? `, −${fmt(sug)} g cukru (${fmt(sug/4)} 🧊)` : ''}`;
     return '💧 Woda to najlepszy wybór';
@@ -1836,7 +1854,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     renderToday(); await saveDay();
     lastNotified = null;
     const def = drinkDef(selDrink);
-    toast(before < g && before + (def.alc ? 0 : ml) >= g ? '🎉 Cel płynów osiągnięty!' : `${def.i} +${ml} ml`);
+    toast(before < g && before + (noHyd(def) ? 0 : ml) >= g ? '🎉 Cel płynów osiągnięty!' : `${def.i} +${ml} ml` + (noHyd(def) ? ' · nie liczy się do nawodnienia' : ''));
   }
   document.querySelectorAll('.wbtn').forEach(b => b.onclick = () => addDrink(b.dataset.ml));
   $('wUndo').onclick = async () => { const x = day.drinks.pop(); if (!x) return; renderToday(); await saveDay(); toast(`↶ −${x.ml} ml`); };
@@ -2695,7 +2713,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     parts.forEach(pt => { const r = parseChunk(pt); r.out.forEach(x => items.push(x)); if (r.miss.length) miss.push(pt); });
     return { items, miss };
   }
-  const prItem = (pr, g) => ({ name:pr.name, cat:pr.cat, em:pr.em, grams:g, per:{ kcal:pr.kcal / 100, p:pr.p / 100, c:pr.c / 100, f:pr.f / 100, sug:(pr.sug || 0) / 100 } });
+  const prItem = (pr, g) => ({ name:pr.name, cat:pr.cat, em:pr.em, dk:P2D[pr.name] || null, grams:g, per:{ kcal:pr.kcal / 100, p:pr.p / 100, c:pr.c / 100, f:pr.f / 100, sug:(pr.sug || 0) / 100 } });
   // zwraca true, gdy coś rozpoznano
   function localAnalyze(desc, lead){
     const st = $('aiStatus'), r = localParse(desc);
@@ -2735,6 +2753,17 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     });
   });
 
+
+  // napoje z listy produktów → rodzaj napoju w karcie Płyny
+  const P2D = { 'Woda':'woda', 'Kawa czarna':'kawa', 'Kawa z mlekiem':'kawam', 'Latte / cappuccino':'latte', 'Herbata':'herbata', 'Herbata z cukrem':'herbcuk',
+    'Sok owocowy 100%':'sok', 'Cola / napój gazowany':'slodki', 'Cola zero':'zero', 'Napój energetyczny':'energ', 'Piwo':'piwo', 'Wino':'wino', 'Wódka':'wodka',
+    'Mleko 2%':'mleko', 'Mleko 3,2%':'mleko', 'Napój roślinny (owsiany)':'mleko', 'Kakao na mleku':'kakao' };
+  // pozycja posiłku, która jest napojem: z listy (dk) albo rozpoznana przez AI po nazwie (tylko grupa Napoje)
+  function drinkKeyOf(it){
+    if (it.dk !== undefined) return it.dk;
+    const b = bestProd(ptoks(it.name));
+    return b && b.pr.grp === 'napoje' && P2D[b.pr.name] ? P2D[b.pr.name] : null;
+  }
 
   // ---------- KASA SAMOOBSŁUGOWA: kategorie → produkty (bez AI) ----------
   const GRUPY = (window.GRUPY || []).filter(g => PRODS.some(p => p.grp === g[0]));
