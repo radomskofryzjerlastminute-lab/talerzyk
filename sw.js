@@ -1,6 +1,6 @@
 // Service worker aplikacji „Talerzyk”: działanie offline. Zapytania do AI zawsze idą prosto do sieci.
 // Po każdej zmianie plików podbij numer wersji, żeby telefony pobrały nową wersję.
-const VERSION = 'talerzyk-v1.1';
+const VERSION = 'talerzyk-v1.2';
 const PREFIX = 'talerzyk-';
 const SHELL = ['./', './index.html', './produkty.js', './pamiec.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg', './qr.png'];
 
@@ -25,6 +25,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+  // numer wersji – zawsze prosto z serwera
+  if (url.pathname.endsWith('/version.json')) return;
   // najpierw sieć (świeża wersja), offline – z pamięci podręcznej
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })

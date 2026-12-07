@@ -1,4 +1,4 @@
-# Talerzyk 1.1
+# Talerzyk 1.2
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -54,14 +54,26 @@ Przejdą profil, wszystkie dni z posiłkami i napojami, waga, ulubione, zdjęcia
 
 Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedzielone z innymi aplikacjami.
 
-## Aktualizacje
-Po wgraniu nowych plików podbij `APP_VERSION` w `index.html` i `VERSION` w `sw.js` (teraz 1.1 i `talerzyk-v1.1`). Telefony pobiorą nową wersję przy najbliższym otwarciu.
+## Aktualizacje – same, od razu
+- Numer wersji na serwerze jest w pliku **`version.json`**, np. `{"v":"1.2","note":"…"}`.
+- Talerzyk sprawdza go przy uruchomieniu, przy każdym powrocie do aplikacji i co 5 minut. Gdy jest nowszy, aplikacja **od razu się przeładowuje** i pokazuje „✨ Zaktualizowano do wersji …” z krótkim opisem zmian.
+- Gdy akurat coś wpisujesz albo masz otwarte okno posiłku, nic nie zginie. Pojawi się pasek „✨ Nowa wersja jest gotowa – Odśwież”, a aktualizacja wczyta się sama po zamknięciu okna.
+- Profil → stopka: „🔄 Sprawdź aktualizację” wymusza sprawdzenie od razu.
+- Po wgraniu plików na GitHuba nowa wersja trafia do telefonów zwykle w ciągu 1–10 minut, bo tyle GitHub Pages czasem trzyma starą kopię.
+
+Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
+
+## Historia wersji
+- **1.2** – aplikacja aktualizuje się sama, numer wersji w `version.json`, przycisk „Sprawdź aktualizację”.
+- **1.1** – liczenie kalorii bez klucza (lista ponad 200 produktów, wyszukiwarka, opis słowami), przewodnik „darmowy klucz w 2 minuty”.
+- **1.0** – pierwsza wersja Talerzyka: osobna aplikacja na talerzyk.radomskolastminute.pl, zakładka Poleć, podgląd na Facebooku.
 
 ## Pliki
 - `index.html` – cała aplikacja;
 - `produkty.js` – lista produktów i dań do liczenia bez AI;
 - `pamiec.js` – zdjęcia posiłków w IndexedDB;
 - `sw.js` – działanie offline;
+- `version.json` – numer aktualnej wersji (z niego aplikacja wie, że trzeba się zaktualizować);
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `favicon.svg` – instalacja i ikony;
 - `og-grafika.png` – podgląd linku na Facebooku; `qr.png` – kod QR w zakładce Poleć;
 - `CNAME` – adres talerzyk.radomskolastminute.pl dla GitHub Pages; `robots.txt`, `sitemap.xml`.

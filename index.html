@@ -407,6 +407,8 @@
   .wl{margin:0 0 10px;padding-left:2px;list-style:none}
   .wl li{margin:6px 0}
   .foot a{color:var(--accent)}
+  #updBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;max-width:536px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:700;font-size:14px}
+  #updBar .btn{padding:8px 14px}
   .psearch{margin-top:8px}
   .pres{display:flex;flex-direction:column;gap:4px;margin-top:6px}
   .pres button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;cursor:pointer}
@@ -681,7 +683,7 @@
       <div class="row"><button class="btn ghost" id="exportBtn">⬇️ Zapisz kopię</button><label class="btn ghost" for="importFile" style="display:inline-block">⬆️ Wczytaj</label></div>
       <input type="file" id="importFile" accept="application/json,.json" class="hidden">
     </div>
-    <div class="small muted foot">Talerzyk <span id="appVer"></span> · Wyniki są szacunkowe. Przy chorobach skonsultuj dietę z lekarzem. · <a href="#" data-go="share">📤 Poleć znajomym</a></div>
+    <div class="small muted foot">Talerzyk <span id="appVer"></span> · <a href="#" id="updCheck">🔄 Sprawdź aktualizację</a><br>Wyniki są szacunkowe. Przy chorobach skonsultuj dietę z lekarzem. · <a href="#" data-go="share">📤 Poleć znajomym</a></div>
   </section>
 
   <!-- ================= POLEĆ ================= -->
@@ -803,11 +805,11 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="produkty.js"></script>
-<script src="pamiec.js"></script>
+<script src="produkty.js?v=1.2"></script>
+<script src="pamiec.js?v=1.2"></script>
 <script>
 (() => {
-  const APP_VERSION = '1.1';
+  const APP_VERSION = '1.2';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -2248,23 +2250,61 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     e.target.value = '';
   });
 
-  // ---------- tryb aplikacji (PWA) ----------
-  // Aktualizacje: sprawdzaj nową wersję przy każdym otwarciu i po powrocie do aplikacji;
-  // gdy nowy service worker przejmie stronę – przeładuj raz, żeby od razu pokazać nową wersję.
+  // ---------- tryb aplikacji (PWA) i AKTUALIZACJE ----------
+  // Numer wersji na serwerze jest w version.json. Sprawdzam go przy starcie, po każdym powrocie do aplikacji i co 5 minut.
+  // Gdy jest nowszy – przeładowuję od razu (adres z ?v=…, żeby ominąć pamięć podręczną), a gdy coś wpisujesz – pokazuję pasek „Odśwież”.
+  let swReg = null;
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    const hadController = !!navigator.serviceWorker.controller;
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !reloaded) { reloaded = true; location.reload(); }
-    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-        .then(reg => { reg.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); }); })
-        .catch(() => {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { swReg = r; r.update().catch(() => {}); }).catch(() => {});
     });
   }
-
-
+  let updBusy = false, updLast = 0, updWaiting = null, updT = 0;
+  const updSafe = () => !document.querySelector('.sheet-bg.open') && !aiAbort && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+  function doUpdate(nv, note){
+    try { localStorage.setItem('talerz:upd', JSON.stringify({ v:nv, at:Date.now(), from:APP_VERSION, note:note || '' })); } catch {}
+    if (swReg) swReg.update().catch(() => {});
+    const q = new URLSearchParams(location.search); q.set('v', nv);
+    setTimeout(() => location.replace(location.pathname + '?' + q.toString() + location.hash), swReg ? 400 : 0);
+  }
+  function updBar(nv, note){
+    updWaiting = { nv, note };
+    let d = $('updBar'); if (!d) { d = document.createElement('div'); d.id = 'updBar'; document.body.appendChild(d); }
+    d.innerHTML = `<span>✨ Nowa wersja ${esc(nv)} jest gotowa</span><button class="btn" id="updNow">Odśwież</button>`;
+    $('updNow').onclick = () => doUpdate(nv, note);
+  }
+  async function checkUpdate(manual){
+    if (!manual && (updBusy || Date.now() - updLast < 5000)) { clearTimeout(updT); updT = setTimeout(checkUpdate, Math.max(1000, 5000 - (Date.now() - updLast))); return; }
+    if (updBusy) return;
+    updBusy = true; updLast = Date.now();
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache:'no-store' });
+      if (!r.ok) throw new Error();
+      const j = await r.json(), nv = String(j.v || '');
+      if (!nv || nv === APP_VERSION) { if (manual) toast('✅ Masz najnowszą wersję (' + APP_VERSION + ')'); return; }
+      let tr = {}; try { tr = JSON.parse(localStorage.getItem('talerz:upd') || '{}'); } catch {}
+      // serwer bywa kilka minut „do tyłu” – nie przeładowuj w kółko tej samej wersji
+      if (!manual && tr.v === nv && Date.now() - tr.at < 3 * 60000) return;
+      if (manual || updSafe()) { if (manual) toast('⬇️ Wczytuję wersję ' + nv + '…'); doUpdate(nv, j.note); }
+      else updBar(nv, j.note);
+    } catch { if (manual) toast('Nie udało się sprawdzić – brak internetu?'); }
+    finally { updBusy = false; }
+  }
+  // po zamknięciu okna albo opuszczeniu pola – dokończ czekającą aktualizację
+  document.addEventListener('focusout', () => setTimeout(() => { if (updWaiting && updSafe()) doUpdate(updWaiting.nv, updWaiting.note); }, 800));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+  setInterval(() => { if (!document.hidden) checkUpdate(); }, 5 * 60000);
+  setTimeout(checkUpdate, 2500);
+  // po aktualizacji: komunikat i czysty adres
+  (() => {
+    let tr = {}; try { tr = JSON.parse(localStorage.getItem('talerz:upd') || '{}'); } catch {}
+    if (tr.v === APP_VERSION && tr.from && tr.from !== APP_VERSION) {
+      setTimeout(() => toast('✨ Zaktualizowano do wersji ' + APP_VERSION + (tr.note ? ' – ' + tr.note : '')), 900);
+      try { localStorage.setItem('talerz:upd', JSON.stringify({ v:APP_VERSION, at:tr.at, from:APP_VERSION })); } catch {}
+    }
+    const q = new URLSearchParams(location.search);
+    if (q.has('v')) { q.delete('v'); try { history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch {} }
+  })();
 
 
 
@@ -2707,6 +2747,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
 
   // ---------- START ----------
   $('appVer').textContent = APP_VERSION;
+  $('updCheck').onclick = e => { e.preventDefault(); checkUpdate(true); };
   (async () => {
     if (PAM) { try { await PAM.ready(); } catch {} }
     try { profile = await store.get('profile'); } catch { profile = null; }
