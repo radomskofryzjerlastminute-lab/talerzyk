@@ -1,4 +1,4 @@
-# Talerzyk 2.1
+# Talerzyk 2.2
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -90,6 +90,7 @@ Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedz
 Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
 
 ## Historia wersji
+- **2.2** – nowy film na stronie startowej (z muzyką)
 - **2.1** – adres kontaktowy kontakt@radomskolastminute.pl w regulaminie, polityce prywatności, pytaniach, stopce i aplikacji
 - **2.0** – strona startowa z filmem, kafelkami, pytaniami, kawą, regulaminem i polityką prywatności; aplikacja przeniesiona do `app.html`
 - **1.9** – lista posiłków: pełne nazwy (do 2 linii), makro w jednej linii, posiłki bez zdjęcia mają ikonę głównego produktu
