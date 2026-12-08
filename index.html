@@ -59,7 +59,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  img,video{max-width:100%;display:block}
+  img,video{max-width:100%;height:auto;display:block}
   a{color:var(--accent)}
   .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
   h1,h2,h3{font-family:var(--head);letter-spacing:-.015em;line-height:1.15;margin:0}
@@ -118,13 +118,19 @@
   @media (max-width:900px){ .steps{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:540px){ .steps{grid-template-columns:1fr} .tile{flex-direction:row} .tile .ph{width:40%;flex:none;aspect-ratio:auto;min-height:170px} .tile .ph.shot{padding:14px 10px 0} .tile .ph.shot img{width:100%} .tile .num{width:28px;height:28px;line-height:28px;font-size:13px;top:8px;left:8px} .tile .tx{padding:14px} .tile h3{font-size:17px} .tile p{font-size:14px} }
 
-  /* przykładowy dzień */
-  .day{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .day figure{margin:0;text-align:center}
-  .day img{width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
-  .day figcaption{margin-top:10px;font-weight:700;font-size:14.5px}
-  .day figcaption span{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
-  @media (max-width:760px){ .day{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;margin:0 -16px;padding-left:16px;padding-right:16px} .day figure{flex:0 0 72%;scroll-snap-align:center} }
+  /* przykładowy dzień – pasek telefonów */
+  .dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .arrows{display:flex;gap:8px;flex:none;margin-bottom:20px}
+  .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+  .arrows button:hover{background:var(--accent-soft)}
+  .day{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 16px 18px;margin:0 -16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .day figure{margin:0;flex:0 0 236px;scroll-snap-align:start;text-align:center}
+  .day .scr{border-radius:30px;padding:7px;background:#101210;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+  .day .scr img{width:100%;aspect-ratio:520/1126;object-fit:cover;object-position:top;border-radius:24px;background:var(--card)}
+  .day figcaption{margin-top:12px;font-weight:800;font-size:15px}
+  .day figcaption span{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:2px}
+  @media (max-width:760px){ .arrows{display:none} .day figure{flex-basis:68%} }
+  @media (min-width:1080px){ .day{margin:0;padding:4px 0 18px} }
 
   /* korzyści */
   .bens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -256,11 +262,11 @@
           <div class="tx"><h3>🛒 Albo wybierz z listy</h3><p>Jak w kasie samoobsługowej: Owoce → banan, Mięso → kurczak, Zupy → żurek. Ponad 200 produktów polskiej kuchni z gotowymi porcjami – bez AI i nawet bez internetu.</p></div>
         </article>
         <article class="card tile">
-          <div class="ph shot"><img src="ekran-bilans.webp" alt="Ekran bilansu dnia: zostało 113 kcal" loading="lazy" width="600" height="1298"><span class="num">3</span></div>
+          <div class="ph shot"><img src="ekran-bilans.webp" alt="Ekran bilansu dnia: zostało 113 kcal" loading="lazy" width="520" height="1126"><span class="num">3</span></div>
           <div class="tx"><h3>🎯 Widzisz, ile Ci zostało</h3><p>Talerzyk wylicza Twój dzienny limit z wieku, wzrostu, wagi i celu. Kroki i trening dodają kalorie. Jedno spojrzenie i wiesz, czy zmieścisz kolację.</p></div>
         </article>
         <article class="card tile">
-          <div class="ph shot"><img src="ekran-posilki.webp" alt="Lista posiłków z jednego dnia z kaloriami" loading="lazy" width="600" height="1298"><span class="num">4</span></div>
+          <div class="ph shot"><img src="ekran-posilki.webp" alt="Lista posiłków z jednego dnia z kaloriami" loading="lazy" width="520" height="1126"><span class="num">4</span></div>
           <div class="tx"><h3>🍽️ Wszystkie posiłki dnia</h3><p>Każdy posiłek z godziną, kaloriami i makroskładnikami. Ulubione dania oznaczasz gwiazdką ⭐ i dodajesz następnym razem w sekundę.</p></div>
         </article>
         <article class="card tile">
@@ -268,7 +274,7 @@
           <div class="tx"><h3>💧 Woda i przypomnienia</h3><p>Dodajesz wodę, herbatę czy sok jednym dotknięciem, a Talerzyk przypomni Ci o piciu. Kawa i alkohol nie liczą się do nawodnienia.</p></div>
         </article>
         <article class="card tile">
-          <div class="ph shot"><img src="ekran-witaminy.webp" alt="Tygodniowa karta witamin i minerałów w Talerzyku" loading="lazy" width="600" height="1226"><span class="num">6</span></div>
+          <div class="ph shot"><img src="ekran-witaminy.webp" alt="Tygodniowa karta witamin i minerałów w Talerzyku" loading="lazy" width="520" height="1126"><span class="num">6</span></div>
           <div class="tx"><h3>🥕 Witaminy i kolorowy talerz</h3><p>Co tydzień widzisz, czy jesz dość błonnika, witaminy C, wapnia, żelaza i B12, ile kolorów warzyw i owoców było na talerzu – i co dodać, gdy czegoś brakuje. Do tego wykresy kalorii, płynów i wagi.</p></div>
         </article>
       </div>
@@ -278,12 +284,19 @@
   <!-- PRZYKŁADOWY DZIEŃ -->
   <section id="dzien" style="padding-top:6px">
     <div class="wrap">
-      <h2>Tak wygląda przykładowy dzień</h2>
-      <p class="lead">Owsianka, jogurt z borówkami, kurczak z kaszą, jabłko i kanapki z twarogiem. Tak to widać w aplikacji.</p>
-      <div class="day">
-        <figure><img src="ekran-bilans.webp" alt="Bilans dnia w Talerzyku" loading="lazy" width="600" height="1298"><figcaption>Bilans dnia<span>limit, białko, cukier, ruch</span></figcaption></figure>
-        <figure><img src="ekran-posilki.webp" alt="Posiłki z całego dnia w Talerzyku" loading="lazy" width="600" height="1298"><figcaption>Posiłki<span>godziny, kalorie, makro</span></figcaption></figure>
-        <figure><img src="ekran-plyny.webp" alt="Płyny wypite w ciągu dnia w Talerzyku" loading="lazy" width="600" height="1298"><figcaption>Płyny<span>woda w ciągu dnia i lista napojów</span></figcaption></figure>
+      <div class="dayhead">
+        <div>
+          <h2>Tak wygląda przykładowy dzień</h2>
+          <p class="lead">Owsianka, jogurt z borówkami, kurczak z kaszą, jabłko i kanapki z twarogiem – i co Talerzyk z tego wylicza. Przewiń w bok, żeby zobaczyć wszystkie ekrany.</p>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Poprzedni ekran">‹</button><button type="button" data-dir="1" aria-label="Następny ekran">›</button></div>
+      </div>
+      <div class="day" id="dayStrip">
+        <figure><div class="scr"><img src="ekran-bilans.webp" alt="Bilans dnia w Talerzyku: zostało 113 kcal" loading="lazy" width="520" height="1126"></div><figcaption>🎯 Bilans dnia<span>limit, białko, cukier, ruch</span></figcaption></figure>
+        <figure><div class="scr"><img src="ekran-posilki.webp" alt="Posiłki z całego dnia w Talerzyku" loading="lazy" width="520" height="1126"></div><figcaption>🍽️ Posiłki<span>godziny, kalorie, makroskładniki</span></figcaption></figure>
+        <figure><div class="scr"><img src="ekran-plyny.webp" alt="Płyny wypite w ciągu dnia w Talerzyku" loading="lazy" width="520" height="1126"></div><figcaption>💧 Płyny<span>woda w ciągu dnia i lista napojów</span></figcaption></figure>
+        <figure><div class="scr"><img src="ekran-witaminy.webp" alt="Tygodniowa ocena witamin i minerałów w Talerzyku" loading="lazy" width="520" height="1126"></div><figcaption>🥕 Witaminy i minerały<span>błonnik, C, wapń, żelazo, B12 i witamina D</span></figcaption></figure>
+        <figure><div class="scr"><img src="ekran-kolory.webp" alt="Kolorowy talerz – kolory warzyw i owoców w tygodniu" loading="lazy" width="520" height="1126"></div><figcaption>🌈 Kolorowy talerz<span>ile kolorów warzyw i owoców w tygodniu</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -480,6 +493,10 @@
 
   // kto już korzysta z aplikacji, widzi „Wróć do aplikacji”
   try { if (localStorage.getItem('talerz:profile')) { document.getElementById('openApp').textContent = 'Wróć do aplikacji'; document.querySelector('#stick .btn').textContent = 'Wróć do aplikacji'; } } catch(e) {}
+
+  // strzałki paska z ekranami
+  var ds = document.getElementById('dayStrip');
+  document.querySelectorAll('.arrows button').forEach(function(b){ b.addEventListener('click', function(){ ds.scrollBy({ left: +b.dataset.dir * 254, behavior:'smooth' }); }); });
 
   // numer wersji
   fetch('version.json?t=' + Date.now(), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(j){ document.getElementById('ver').textContent = 'wersja ' + j.v; }).catch(function(){});

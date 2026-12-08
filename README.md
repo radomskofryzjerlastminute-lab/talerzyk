@@ -1,4 +1,4 @@
-# Talerzyk 2.5
+# Talerzyk 2.6
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -107,6 +107,7 @@ Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedz
 Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
 
 ## Historia wersji
+- **2.6** – strona startowa: poprawione rozciągnięte zdjęcia, nowe czyste zrzuty i pasek 5 ekranów w ramkach telefonu (bilans, posiłki, płyny, witaminy, kolorowy talerz) ze strzałkami
 - **2.5** – witaminy i minerały (błonnik, C, wapń, żelazo, B12, podpowiedź o witaminie D) oraz kolorowy talerz w Historii; nowy plik `skladniki.js`
 - **2.4** – zdjęcia strony startowej przeniesione z folderu `img/` do głównego folderu (łatwiejsze wgrywanie na GitHuba – bez podfolderów)
 - **2.3** – przejście z aplikacji na stronę startową: dotknięcie logo „Talerzyk.” w nagłówku albo kafelek „O Talerzyku” w zakładce Poleć; na stronie startowej przycisk „Wróć do aplikacji”
