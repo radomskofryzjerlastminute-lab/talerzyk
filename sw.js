@@ -1,6 +1,6 @@
 // Service worker aplikacji „Talerzyk”: działanie offline. Zapytania do AI zawsze idą prosto do sieci.
 // Po każdej zmianie plików podbij numer wersji, żeby telefony pobrały nową wersję.
-const VERSION = 'talerzyk-v2.2';
+const VERSION = 'talerzyk-v2.3';
 const PREFIX = 'talerzyk-';
 const SHELL = ['./', './index.html', './app.html', './ikony.js', './produkty.js', './pamiec.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg', './qr.png'];
 

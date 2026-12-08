@@ -68,6 +68,12 @@
   .brand{font-weight:800;font-size:20px;letter-spacing:-.02em;font-family:var(--head);display:flex;align-items:center;gap:8px}
   .brand svg{flex:none}
   .brand > span > span{color:var(--accent)}
+  a.brand{color:inherit;text-decoration:none}
+  .aboutlink{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:14px 16px}
+  .aboutlink .ai{font-size:24px;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
+  .aboutlink small{display:block;color:var(--muted);font-size:13px}
+  .aboutlink > span:nth-child(2){flex:1}
+  .aboutlink .go{font-size:26px;color:var(--accent);font-weight:700}
   .datenav{display:flex;align-items:center;gap:6px}
   .datenav button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:34px;height:34px;cursor:pointer}
   .datenav .d{font-weight:600;min-width:110px;text-align:center}
@@ -474,7 +480,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><svg width="30" height="30" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="var(--accent)"/> <circle cx="256" cy="256" r="138" fill="var(--card)"/> <circle cx="256" cy="256" r="98" fill="none" stroke="var(--accent)" stroke-width="9" opacity=".28"/> <path d="M256 196c-26 14-38 42-26 70 28-5 44-28 48-56-6-6-13-11-22-14z" fill="var(--accent)"/> <path d="M252 272c2-14 6-26 14-38" stroke="var(--card)" stroke-width="6" stroke-linecap="round" fill="none"/> <g fill="var(--card)"> <rect x="58" y="108" width="11" height="74" rx="5.5"/> <rect x="77" y="108" width="11" height="74" rx="5.5"/> <rect x="96" y="108" width="11" height="74" rx="5.5"/> <path d="M58 168h49v14c0 15-8 25-12.5 29V400c0 9-5 16-12 16s-12-7-12-16V211c-4.5-4-12.5-14-12.5-29z"/> </g> <g fill="var(--card)"> <ellipse cx="438" cy="160" rx="31" ry="48"/> <path d="M428 200h20v198c0 9-4 16-10 16s-10-7-10-16z"/> </g></svg><span>Talerzyk<span>.</span></span></div>
+    <a class="brand" href="./?o" title="Strona Talerzyka: film, pytania i zasady" aria-label="Talerzyk – strona startowa"><svg width="30" height="30" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="var(--accent)"/> <circle cx="256" cy="256" r="138" fill="var(--card)"/> <circle cx="256" cy="256" r="98" fill="none" stroke="var(--accent)" stroke-width="9" opacity=".28"/> <path d="M256 196c-26 14-38 42-26 70 28-5 44-28 48-56-6-6-13-11-22-14z" fill="var(--accent)"/> <path d="M252 272c2-14 6-26 14-38" stroke="var(--card)" stroke-width="6" stroke-linecap="round" fill="none"/> <g fill="var(--card)"> <rect x="58" y="108" width="11" height="74" rx="5.5"/> <rect x="77" y="108" width="11" height="74" rx="5.5"/> <rect x="96" y="108" width="11" height="74" rx="5.5"/> <path d="M58 168h49v14c0 15-8 25-12.5 29V400c0 9-5 16-12 16s-12-7-12-16V211c-4.5-4-12.5-14-12.5-29z"/> </g> <g fill="var(--card)"> <ellipse cx="438" cy="160" rx="31" ry="48"/> <path d="M428 200h20v198c0 9-4 16-10 16s-10-7-10-16z"/> </g></svg><span>Talerzyk<span>.</span></span></a>
     <div class="row" style="gap:6px">
       <button class="themebtn" id="themeBtn" aria-label="Tryb jasny/ciemny"></button>
       <div class="datenav" id="datenav">
@@ -735,6 +741,7 @@
 
   <!-- ================= POLEĆ ================= -->
   <section id="tab-share" class="hidden">
+    <a class="card aboutlink" href="./?o"><span class="ai">ℹ️</span><span><b>O Talerzyku</b><small>Strona startowa: film, jak to działa, pytania, regulamin</small></span><span class="go">›</span></a>
     <div class="card">
       <h2>📤 Poleć Talerzyk</h2>
       <p class="small" style="margin:0 0 12px">Znasz kogoś, kto liczy kalorie albo chce pić więcej wody? Wyślij mu Talerzyk – działa w telefonie, bez konta i za darmo.</p>
@@ -866,12 +873,12 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="ikony.js?v=2.2"></script>
-<script src="produkty.js?v=2.2"></script>
-<script src="pamiec.js?v=2.2"></script>
+<script src="ikony.js?v=2.3"></script>
+<script src="produkty.js?v=2.3"></script>
+<script src="pamiec.js?v=2.3"></script>
 <script>
 (() => {
-  const APP_VERSION = '2.2';
+  const APP_VERSION = '2.3';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);

@@ -212,7 +212,7 @@
       <a href="#faq">Pytania</a>
       <a href="#kawa">Postaw kawę</a>
     </nav>
-    <a class="btn sm" href="app.html">Otwórz aplikację</a>
+    <a class="btn sm" href="app.html" id="openApp">Otwórz aplikację</a>
   </div>
 </header>
 
@@ -476,6 +476,9 @@
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); }); st.classList.toggle('hide', vis.size > 0); });
     document.querySelectorAll('.hero .cta, .final, .band').forEach(function(el){ io.observe(el); });
   }
+
+  // kto już korzysta z aplikacji, widzi „Wróć do aplikacji”
+  try { if (localStorage.getItem('talerz:profile')) { document.getElementById('openApp').textContent = 'Wróć do aplikacji'; document.querySelector('#stick .btn').textContent = 'Wróć do aplikacji'; } } catch(e) {}
 
   // numer wersji
   fetch('version.json?t=' + Date.now(), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(j){ document.getElementById('ver').textContent = 'wersja ' + j.v; }).catch(function(){});
