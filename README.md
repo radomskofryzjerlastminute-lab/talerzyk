@@ -1,4 +1,4 @@
-# Talerzyk 2.3
+# Talerzyk 2.4
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -28,7 +28,7 @@ Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocn
 - Nowe pliki:
   - `film.mp4` (54 s, ok. 4 MB);
   - `okladka.jpg`;
-  - folder `img/` (zdjęcia kafelków, zrzuty ekranu, `kawa-qr.png` do buycoffee.to/radomskolastminute).
+  - zdjęcia kafelków (`zdjecie.webp`, `lista.webp`, `woda.webp`, `restauracja.webp`, `znajomi.webp`, `talerz.webp`), zrzuty ekranu (`ekran-*.webp`) i `kawa-qr.png` do buycoffee.to/radomskolastminute – wszystko w głównym folderze, bez podfolderów.
 - `manifest.webmanifest`: start z `app.html`.
 
 ## Nowości w 1.3: kasa samoobsługowa
@@ -90,6 +90,7 @@ Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedz
 Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
 
 ## Historia wersji
+- **2.4** – zdjęcia strony startowej przeniesione z folderu `img/` do głównego folderu (łatwiejsze wgrywanie na GitHuba – bez podfolderów)
 - **2.3** – przejście z aplikacji na stronę startową: dotknięcie logo „Talerzyk.” w nagłówku albo kafelek „O Talerzyku” w zakładce Poleć; na stronie startowej przycisk „Wróć do aplikacji”
 - **2.2** – nowy film na stronie startowej (z muzyką)
 - **2.1** – adres kontaktowy kontakt@radomskolastminute.pl w regulaminie, polityce prywatności, pytaniach, stopce i aplikacji
