@@ -1,4 +1,4 @@
-# Talerzyk 2.4
+# Talerzyk 2.5
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -12,6 +12,23 @@ Adres: **https://talerzyk.radomskolastminute.pl/**
 - instalacja na telefonie (PWA), działanie offline, skróty z ikony „Dodaj posiłek” i „Dodaj wodę”.
 
 Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocnej ustawia się teraz w Profilu, import przyjmuje też kopię z aplikacji „Nawyki i Talerz”.
+
+## Nowości w 2.5: witaminy i kolorowy talerz
+- W zakładce **Historia** są dwie nowe karty.
+- **🥕 Witaminy i minerały – 7 dni**:
+  - pokazuje średnią z poprzednich dni (bez dzisiaj, bo dzień jeszcze trwa) dla błonnika, witaminy C, wapnia, żelaza i witaminy B12;
+  - ocenia kolorem: dobrze (≥ 80% normy), średnio (50–80%), za mało (< 50%);
+  - normy zależą od płci i wieku z profilu (polskie normy żywienia);
+  - podpowiada produkty dla składnika, którego było najmniej;
+  - ma osobną ramkę o witaminie D: liczba porcji ryb w tygodniu, a od września do kwietnia informację o suplementacji.
+- **🌈 Kolorowy talerz – 7 dni**:
+  - liczy, w ile dni pojawiły się warzywa i owoce w kolorach: zielone, czerwone/fioletowe, pomarańczowe/żółte, białe oraz strączki;
+  - pokazuje, ile różnych roślin było w tygodniu, i podpowiada brakujący kolor.
+- Wartości są w nowym pliku **`skladniki.js`**, na 100 g, dla wszystkich 210 produktów: `[błonnik, wit. C, wapń, żelazo, B12, kolor]`.
+  - Pozycje z AI są dopasowywane do listy po nazwie.
+  - Karta pokazuje, jaki procent kalorii udało się dopasować.
+  - Dodajesz produkt do `produkty.js`? Dopisz też wiersz w `skladniki.js`.
+- Strona startowa: kafelek 6 „Witaminy i kolorowy talerz”, nowe pytanie w FAQ.
 
 ## Nowości w 2.0: strona startowa
 - `index.html` to teraz **strona tytułowa**:
@@ -90,6 +107,7 @@ Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedz
 Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
 
 ## Historia wersji
+- **2.5** – witaminy i minerały (błonnik, C, wapń, żelazo, B12, podpowiedź o witaminie D) oraz kolorowy talerz w Historii; nowy plik `skladniki.js`
 - **2.4** – zdjęcia strony startowej przeniesione z folderu `img/` do głównego folderu (łatwiejsze wgrywanie na GitHuba – bez podfolderów)
 - **2.3** – przejście z aplikacji na stronę startową: dotknięcie logo „Talerzyk.” w nagłówku albo kafelek „O Talerzyku” w zakładce Poleć; na stronie startowej przycisk „Wróć do aplikacji”
 - **2.2** – nowy film na stronie startowej (z muzyką)

@@ -160,6 +160,24 @@
   .hrow{display:grid;grid-template-columns:92px 1fr 90px;gap:10px;align-items:center;font-size:14px;cursor:pointer}
   .hbar{height:10px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
   .hbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+  .nrow{display:grid;grid-template-columns:118px 1fr 84px;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+  .nrow .nn{font-weight:700;white-space:nowrap}
+  .nrow .nv{text-align:right;line-height:1.2}
+  .nrow .nv b{display:block;font-size:13px}
+  .nrow .nv small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+  .ntip{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:13.5px;line-height:1.4}
+  .nd{margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#E9B44C 16%,var(--card));font-size:13.5px;line-height:1.4}
+  .nfoot{margin-top:8px;font-size:12px;color:var(--muted)}
+  .cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 8px}
+  .cg{border:1px solid var(--line);border-radius:14px;padding:8px 4px 7px;text-align:center;background:var(--card)}
+  .cg .ci{height:40px;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .cg .ci .pic{width:40px;height:40px}
+  .cg .ct{font-size:11.5px;font-weight:700;line-height:1.15;margin-top:3px}
+  .cg .cd{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .cg.on{border-color:var(--accent);background:var(--accent-soft)}
+  .cg.on .cd{color:var(--accent);font-weight:700}
+  .cg.off{opacity:.45;filter:grayscale(.85)}
+  @media (max-width:380px){ .nrow{grid-template-columns:100px 1fr 76px;gap:8px;font-size:13px} .cg .ct{font-size:10.5px} }
   .hidden{display:none!important}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
   .seg button{border:0;background:transparent;border-radius:10px;padding:9px;font-weight:700;cursor:pointer;color:var(--muted)}
@@ -606,6 +624,14 @@
       <div id="vegHist"></div>
     </div>
     <div class="card">
+      <h2>🥕 Witaminy i minerały – 7 dni</h2>
+      <div id="nutrBox"></div>
+    </div>
+    <div class="card">
+      <h2>🌈 Kolorowy talerz – 7 dni</h2>
+      <div id="colorBox"></div>
+    </div>
+    <div class="card">
       <h2>🍬 Cukry wolne</h2>
       <div class="small muted" style="margin-bottom:6px" id="sugHistSum"></div>
       <div id="sugHist"></div>
@@ -873,12 +899,13 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="ikony.js?v=2.4"></script>
-<script src="produkty.js?v=2.4"></script>
-<script src="pamiec.js?v=2.4"></script>
+<script src="ikony.js?v=2.5"></script>
+<script src="produkty.js?v=2.5"></script>
+<script src="skladniki.js?v=2.5"></script>
+<script src="pamiec.js?v=2.5"></script>
 <script>
 (() => {
-  const APP_VERSION = '2.4';
+  const APP_VERSION = '2.5';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -1386,6 +1413,7 @@
     barChart($('wHist'), wat, { unit:'ml', color:r => r.v >= r.g ? 'var(--w)' : 'color-mix(in srgb,var(--w) 45%,transparent)' });
     const wDays = wat.slice(0, -1).filter(r => r.v > 0);
     $('wHistSum').textContent = wDays.length ? `Średnio ${fmt1(wDays.reduce((a,r)=>a+r.v,0)/wDays.length/1000)} l · cel w ${wDays.filter(r=>r.v>=r.g).length} z ${wDays.length} dni` : '';
+    try { renderNutr(L.slice(-7)); } catch (e) { console.error(e); }
     renderWeight();
   }
   let wSel = null; // data wybranego punktu na wykresie wagi
@@ -2734,6 +2762,88 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     }
     return best ? { pr:best, used } : null;
   }
+  // ---------- WITAMINY, MINERAŁY I KOLOROWY TALERZ (tydzień) ----------
+  // Wartości z skladniki.js dla produktów z listy; pozycje z AI dopasowujemy po nazwie.
+  const SKL = window.SKLADNIKI || {};
+  const NUTR = [
+    { n:'Błonnik',      i:'🌾', u:'g',  ref:() => 25, tip:'kasza gryczana, chleb razowy, fasola, soczewica, maliny, gruszka' },
+    { n:'Witamina C',   i:'🍊', u:'mg', ref:p => p && p.sex === 'k' ? 75 : 90, tip:'papryka, kiwi, truskawki, brokuły, pomarańcza' },
+    { n:'Wapń',         i:'🥛', u:'mg', ref:p => { const a = +(p && p.age) || 30; return a < 19 ? 1300 : (p && p.sex === 'k' && a > 50) || a > 65 ? 1200 : 1000; }, tip:'jogurt, kefir, ser żółty, twaróg, tofu, migdały' },
+    { n:'Żelazo',       i:'🥩', u:'mg', ref:p => { const a = +(p && p.age) || 30; return p && p.sex === 'k' && a <= 50 ? 18 : 10; }, tip:'soczewica, wołowina, pestki dyni, szpinak – najlepiej razem z warzywem bogatym w witaminę C' },
+    { n:'Witamina B12', i:'🥚', u:'µg', ref:() => 2.4, tip:'jajka, ryby, nabiał, mięso; na diecie roślinnej – produkty wzbogacane w B12' }
+  ];
+  const COLORS = [
+    { k:'z', n:'Zielone', l:'zielone', pr:'Brokuły',        tip:'brokuły, szpinak, ogórek, groszek, kiwi' },
+    { k:'c', n:'Czerwone', l:'czerwone i fioletowe', pr:'Pomidor', tip:'pomidor, papryka, buraki, truskawki, borówki' },
+    { k:'p', n:'Żółte', l:'pomarańczowe i żółte', pr:'Marchewka', tip:'marchewka, bataty, pomarańcza, brzoskwinia' },
+    { k:'b', n:'Białe', l:'białe', pr:'Kalafior',       tip:'kalafior, cebula, pieczarki, kapusta' },
+    { k:'s', n:'Strączki', l:'strączki', pr:'Fasola czerwona', tip:'fasola, ciecierzyca, soczewica, hummus' }
+  ];
+  const DRINK_PROD = { mleko:'Mleko 2%', sok:'Sok owocowy 100%', kawam:'Kawa z mlekiem', latte:'Latte / cappuccino', kakao:'Kakao na mleku', energ:'Napój energetyczny', piwo:'Piwo', wino:'Wino', herbata:'Herbata', kawa:'Kawa czarna', woda:'Woda', gaz:'Woda' };
+  const prodCache = new Map();
+  function prodFor(name){
+    name = String(name || '').trim(); if (!name) return null;
+    if (prodCache.has(name)) return prodCache.get(name);
+    let pr = PRODS.find(x => x.name === name);
+    if (!pr) { const b = bestProd(ptoks(name)); pr = b ? b.pr : null; }
+    prodCache.set(name, pr); return pr;
+  }
+  function dayNutr(rec){
+    const r = { v:[0,0,0,0,0], kcal:0, hit:0, col:new Set(), plants:new Set(), fish:0, has:false };
+    if (!rec) return r;
+    const add = (pr, g) => { const s = pr && SKL[pr.name]; if (!s) return false; for (let i = 0; i < 5; i++) r.v[i] += s[i] * g / 100; if (s[5]) { for (const c of s[5]) r.col.add(c); r.plants.add(pr.name); } return true; };
+    (rec.meals || []).forEach(m => {
+      const items = m.items && m.items.length ? m.items : null;
+      if (!items) { r.kcal += +m.kcal || 0; if (+m.kcal) r.has = true; return; }
+      let fishHere = false;
+      items.forEach(x => {
+        const g = +x.grams || 0, kc = +x.kcal || 0; r.kcal += kc; if (g || kc) r.has = true;
+        const pr = prodFor(x.name);
+        if (add(pr, g)) r.hit += kc;
+        if (pr && pr.grp === 'ryby') fishHere = true;
+      });
+      if (fishHere) r.fish++;
+    });
+    (rec.drinks || []).forEach(d => {
+      const pr = (d.n && PRODS.find(x => x.name === d.n)) || (DRINK_PROD[d.type] && PRODS.find(x => x.name === DRINK_PROD[d.type])) || (d.n ? prodFor(d.n) : null);
+      const kc = (+drinkDef(d.type).kcal || 0) * (+d.ml || 0) / 100;
+      r.kcal += kc; if (add(pr, +d.ml || 0)) r.hit += kc;
+    });
+    return r;
+  }
+  function renderNutr(L7){
+    const box = $('nutrBox'), cbox = $('colorBox'); if (!box || !cbox) return;
+    // dzisiejszy dzień jeszcze trwa – liczymy go tylko, gdy nie ma wcześniejszych dni z posiłkami
+    const all = L7.map(x => Object.assign(dayNutr(x.rec), { today:x.today })).filter(d => d.has);
+    const past = all.filter(d => !d.today), onlyToday = !past.length && all.length > 0;
+    const days = past.length ? past : all;
+    const month = new Date().getMonth() + 1, dSeason = month >= 9 || month <= 4;
+    const fish = all.reduce((a, d) => a + d.fish, 0);
+    const vitD = `<div class="nd">☀️ <b>Witamina D</b> – z jedzenia trudno ją dostarczyć (głównie tłuste ryby morskie i jajka). Ryby w tym tygodniu: <b>${fish}×</b>${fish < 2 ? ' – zalecane są 2 porcje w tygodniu' : ' 👍'}. ${dSeason ? 'Od września do kwietnia słońca jest za mało, dlatego w Polsce zalecana jest suplementacja – dawkę dobierz z lekarzem lub farmaceutą.' : 'Latem powstaje w skórze – wystarczy ok. 15 minut słońca dziennie na odkryte ręce i nogi.'}</div>`;
+    if (!days.length) {
+      box.innerHTML = `<div class="small muted">Dodawaj posiłki – po kilku dniach zobaczysz tu, czy jesz wystarczająco błonnika, witaminy C, wapnia, żelaza i witaminy B12.</div>${vitD}`;
+      cbox.innerHTML = `<div class="small muted">Tu zobaczysz, ile kolorów warzyw i owoców zjadłeś w tygodniu. Im bardziej kolorowo, tym więcej różnych witamin.</div>`;
+      return;
+    }
+    const n = days.length, kcal = days.reduce((a, d) => a + d.kcal, 0), hit = days.reduce((a, d) => a + d.hit, 0);
+    const cover = kcal ? hit / kcal : 0;
+    const rows = NUTR.map((N, i) => { const avg = days.reduce((a, d) => a + d.v[i], 0) / n, ref = N.ref(profile); return { N, avg, ref, pct:avg / ref * 100 }; });
+    const lvl = p => p >= 80 ? { t:'dobrze', c:TIER_COL[5] } : p >= 50 ? { t:'średnio', c:TIER_COL[3] } : { t:'za mało', c:TIER_COL[1] };
+    const num = (v, u) => u === 'µg' ? fmt1(v) : fmt(v);
+    const worst = rows.slice().sort((a, b) => a.pct - b.pct)[0];
+    box.innerHTML = rows.map(r => { const L = lvl(r.pct); return `<div class="nrow"><div class="nn">${r.N.i} ${r.N.n}</div><div class="hbar"><i style="width:${Math.min(100, r.pct)}%;background:${L.c}"></i></div><div class="nv"><b style="color:${L.c}">${L.t}</b><small>${num(r.avg, r.N.u)} / ${num(r.ref, r.N.u)} ${r.N.u}</small></div></div>`; }).join('') +
+      (worst.pct < 80 ? `<div class="ntip">💡 Najmniej było: <b>${worst.N.n.toLowerCase()}</b>. Dodaj np.: ${worst.N.tip}.</div>` : `<div class="ntip">👏 Świetnie – wszystkie składniki na dobrym poziomie. Tak trzymaj!</div>`) + vitD +
+      `<div class="nfoot">${onlyToday ? 'Na razie tylko dzisiaj – dzień jeszcze trwa, pełną ocenę zobaczysz od jutra.' : `Średnio na dzień z ${n} ${n === 1 ? 'poprzedniego dnia' : 'poprzednich dni'} z posiłkami (bez dzisiaj, bo dzień jeszcze trwa).`} Wartości szacunkowe, policzone z produktów rozpoznanych na liście Talerzyka (${Math.round(cover * 100)}% kalorii)${cover < 0.7 ? ' – część posiłków nie została rozpoznana, więc wyniki mogą być zaniżone' : ''}. To nie jest porada medyczna.</div>`;
+    // kolorowy talerz
+    const cnt = Object.fromEntries(COLORS.map(c => [c.k, all.filter(d => d.col.has(c.k)).length]));
+    const plants = new Set(); all.forEach(d => d.plants.forEach(x => plants.add(x)));
+    const got = COLORS.filter(c => cnt[c.k] > 0), miss = COLORS.filter(c => !cnt[c.k]);
+    const icon = c => { const pr = PRODS.find(x => x.name === c.pr); return pr ? picon(pr.em) : '🥗'; };
+    cbox.innerHTML = `<div class="small muted" style="margin-bottom:6px">Kolory: <b style="color:var(--ink)">${got.length} z 5</b> · różnych warzyw, owoców i strączków: <b style="color:var(--ink)">${plants.size}</b></div>
+      <div class="cgrid">${COLORS.map(c => `<div class="cg ${cnt[c.k] ? 'on' : 'off'}"><div class="ci">${icon(c)}</div><div class="ct">${c.n}</div><div class="cd">${cnt[c.k] ? cnt[c.k] + ' ' + (cnt[c.k] === 1 ? 'dzień' : 'dni') : 'brak'}</div></div>`).join('')}</div>
+      <div class="ntip">${miss.length ? `🎨 Brakuje: <b>${miss.map(c => c.l).join(', ')}</b>. Spróbuj: ${miss[0].tip}.` : '🌈 Wszystkie kolory w tym tygodniu – brawo! Każdy kolor to inne witaminy i przeciwutleniacze.'}</div>`;
+  }
+
   const NUMW = { pol:.5, polowa:.5, polowka:.5, poltora:1.5, jeden:1, jedna:1, jedno:1, jedna:1, dwa:2, dwie:2, dwoch:2, trzy:3, cztery:4, piec:5, szesc:6, kilka:3, pare:2 };
   const SIZEW = { maly:.7, mala:.7, male:.7, malego:.7, malej:.7, duzy:1.4, duza:1.4, duze:1.4, duzego:1.4, duzej:1.4, spory:1.3, sporo:1.3 };
   const UNITW = [[/^(g|gr|gram|gramy|gramow)$/, 'g'], [/^kg$/, 'kg'], [/^ml$/, 'ml'], [/^(l|litr|litra|litry)$/, 'l'], [/^szklan/, 'szklanka'], [/^lyzecz/, 'łyżeczka'], [/^lyz(ka|ki|ke|ek|kami)$/, 'łyżka'],
