@@ -1,8 +1,8 @@
 // Service worker aplikacji „Talerzyk”: działanie offline. Zapytania do AI zawsze idą prosto do sieci.
 // Po każdej zmianie plików podbij numer wersji, żeby telefony pobrały nową wersję.
-const VERSION = 'talerzyk-v1.8';
+const VERSION = 'talerzyk-v2.1';
 const PREFIX = 'talerzyk-';
-const SHELL = ['./', './index.html', './ikony.js', './produkty.js', './pamiec.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg', './qr.png'];
+const SHELL = ['./', './index.html', './app.html', './ikony.js', './produkty.js', './pamiec.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg', './qr.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)
@@ -27,11 +27,13 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;
   // numer wersji – zawsze prosto z serwera
   if (url.pathname.endsWith('/version.json')) return;
+  // film na stronie startowej – zwykłe pobieranie (przewijanie), bez zapisu w pamięci
+  if (url.pathname.endsWith('.mp4')) return;
   // najpierw sieć (świeża wersja), offline – z pamięci podręcznej
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })
       .then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match(e.request.mode === 'navigate' && url.pathname.endsWith('/') ? './index.html' : './app.html')))
   );
 });
 
@@ -40,6 +42,6 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     for (const c of list) if ('focus' in c) return c.focus();
-    return self.clients.openWindow('./');
+    return self.clients.openWindow('./app.html');
   }));
 });

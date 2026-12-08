@@ -1,4 +1,4 @@
-# Talerzyk 1.8
+# Talerzyk 2.1
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -12,6 +12,24 @@ Adres: **https://talerzyk.radomskolastminute.pl/**
 - instalacja na telefonie (PWA), działanie offline, skróty z ikony „Dodaj posiłek” i „Dodaj wodę”.
 
 Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocnej ustawia się teraz w Profilu, import przyjmuje też kopię z aplikacji „Nawyki i Talerz”.
+
+## Nowości w 2.0: strona startowa
+- `index.html` to teraz **strona tytułowa**:
+  - film z okładką;
+  - 6 kafelków „Jak to działa” ze zdjęciami;
+  - przykładowy dzień (3 zrzuty z aplikacji);
+  - korzyści;
+  - uwaga o limitach darmowego AI;
+  - 13 pytań i odpowiedzi;
+  - kawa z kodem QR;
+  - regulamin i polityka prywatności;
+  - inne aplikacje.
+- Sama aplikacja jest teraz w **`app.html`**. Kto już ma profil albo otwiera Talerzyk z ikony na telefonie, trafia od razu do aplikacji. Stronę startową zawsze zobaczysz pod adresem `/?o`. W aplikacji, w zakładce Poleć → Prywatność, są do niej linki.
+- Nowe pliki:
+  - `film.mp4` (54 s, ok. 4 MB);
+  - `okladka.jpg`;
+  - folder `img/` (zdjęcia kafelków, zrzuty ekranu, `kawa-qr.png` do buycoffee.to/radomskolastminute).
+- `manifest.webmanifest`: start z `app.html`.
 
 ## Nowości w 1.3: kasa samoobsługowa
 - Okno „Nowy posiłek” ma dwie części:
@@ -37,7 +55,7 @@ Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocn
    - typ **CNAME**, nazwa **talerzyk**, wartość **NAZWA-KONTA.github.io** (nazwa Twojego konta GitHub).
 5. Po kilku-kilkunastu minutach: Settings → Pages → Custom domain powinno pokazać `talerzyk.radomskolastminute.pl` → zaznacz **Enforce HTTPS**.
 
-Jeśli wolisz inny adres (np. `kalorie.radomskolastminute.pl`), zmień go w pliku `CNAME`, w `index.html` (szukaj `talerzyk.radomskolastminute.pl` – 4 miejsca: znaczniki og i `SHARE_URL`), w `robots.txt`, `sitemap.xml` i wygeneruj nowy `qr.png`.
+Jeśli wolisz inny adres (np. `kalorie.radomskolastminute.pl`), zmień go w pliku `CNAME`, w `index.html` i `app.html` (szukaj `talerzyk.radomskolastminute.pl` – 4 miejsca: znaczniki og i `SHARE_URL`), w `robots.txt`, `sitemap.xml` i wygeneruj nowy `qr.png`.
 
 ## Facebook
 1. Po uruchomieniu wklej adres w **Sharing Debugger**: https://developers.facebook.com/tools/debug/ → „Scrape Again”. Facebook pobierze grafikę i opis.
@@ -72,6 +90,9 @@ Dodatkowy zysk: Talerzyk ma teraz własne ok. 5 MB pamięci przeglądarki, niedz
 Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json`, `APP_VERSION` w `index.html`, `?v=` przy skryptach w `index.html` i `VERSION` w `sw.js`. **Wgrywaj zawsze wszystkie pliki z paczki.**
 
 ## Historia wersji
+- **2.1** – adres kontaktowy kontakt@radomskolastminute.pl w regulaminie, polityce prywatności, pytaniach, stopce i aplikacji
+- **2.0** – strona startowa z filmem, kafelkami, pytaniami, kawą, regulaminem i polityką prywatności; aplikacja przeniesiona do `app.html`
+- **1.9** – lista posiłków: pełne nazwy (do 2 linii), makro w jednej linii, posiłki bez zdjęcia mają ikonę głównego produktu
 - **1.8** – nowe ikony produktów zgodne z nazwami: ok. 120 własnych rysunków (`ikony.js`) – osobna miska dla każdej zupy i kaszy, kubki jogurtów, kartony mleka, schabowy, pierogi, gołąbek, rzodkiewka, buraki, borówki, maliny, śliwki, wędliny, ryby, napoje i dodatki; emoji zostały tam, gdzie pasowały (jabłko, banan, pomidor, hamburger…). Wszystkie ikony działają też na Windows 10 i starszych telefonach.
 - **1.7** – w karcie Płyny lista „🥤 Napoje dzisiaj”: każdy napój z nazwą, godziną, ml i kcal oraz ✕ do usunięcia (z potwierdzeniem „Usuń?”); w Posiłkach wiersz „Napoje” prowadzi do tej listy; napoje z posiłku zachowują swoją nazwę.
 - **1.6** – napoje dodane w oknie posiłku (z kasy, z opisu i ze zdjęcia AI) trafiają do karty Płyny i na wykres; kalorie napojów liczą się raz. Kawa, tak jak alkohol, jest widoczna w Płynach, ale nie liczy się do celu wody ani do wykresu nawodnienia.
