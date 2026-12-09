@@ -840,14 +840,6 @@
       <div id="aiStatus" class="small" style="margin-top:8px"></div>
     </section>
 
-    <section class="msec">
-      <div class="mhead"><b>🛒 Bez AI</b><span class="small muted">wybierz jak w kasie samoobsługowej</span></div>
-      <div id="kiosk"></div>
-      <div class="psearch"><input id="pSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 Szukaj produktu, np. jogurt, schabowy"><div id="pRes" class="pres"></div></div>
-      <button class="btn ghost block" id="manual" style="margin-top:8px">✍️ Własny produkt – przepisz z etykiety</button>
-      <div id="manualBox"></div>
-    </section>
-
     <div id="result" class="hidden" style="margin-top:12px">
       <div class="mhead" style="margin-bottom:6px"><b>🧾 Twój posiłek</b><span class="small muted">gramy możesz poprawić</span></div>
       <input id="mealName" type="text" placeholder="Nazwa (nieobowiązkowo), np. Obiad">
@@ -859,6 +851,15 @@
       <div id="aiNotes" class="small" style="margin-top:6px"></div>
       <button class="btn block hidden" id="saveMeal" type="button">✓ Zakończ posiłek</button>
     </div>
+
+    <section class="msec">
+      <div class="mhead"><b>🛒 Bez AI</b><span class="small muted">wybierz jak w kasie samoobsługowej</span></div>
+      <div id="kiosk"></div>
+      <div class="psearch"><input id="pSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 Szukaj produktu, np. jogurt, schabowy"><div id="pRes" class="pres"></div></div>
+      <button class="btn ghost block" id="manual" style="margin-top:8px">✍️ Własny produkt – przepisz z etykiety</button>
+      <div id="manualBox"></div>
+    </section>
+
     <div class="kbar hidden" id="kBar"><button type="button" id="kMore">➕ Dodaj kolejny produkt</button><button type="button" id="kDone">✓ Zakończ posiłek<small id="kBarK"></small></button></div>
   </div>
 </div>
@@ -899,13 +900,13 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="ikony.js?v=2.6"></script>
-<script src="produkty.js?v=2.6"></script>
-<script src="skladniki.js?v=2.6"></script>
-<script src="pamiec.js?v=2.6"></script>
+<script src="ikony.js?v=2.7"></script>
+<script src="produkty.js?v=2.7"></script>
+<script src="skladniki.js?v=2.7"></script>
+<script src="pamiec.js?v=2.7"></script>
 <script>
 (() => {
-  const APP_VERSION = '2.6';
+  const APP_VERSION = '2.7';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -2951,7 +2952,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const g = GRUPY.find(x => x[0] === kGroup) || ['', '', ''];
     box.innerHTML = `<div class="khead"><button type="button" class="btn ghost" id="kBack">‹ Kategorie</button><b>${g[2]} ${esc(g[1])}</b></div><div class="kgrid">` +
       PRODS.filter(p => p.grp === kGroup).map(pr => `<button type="button" class="ktile" data-pi="${pr.i}"><span class="kb"></span><span class="ke">${picon(pr.em)}</span><span class="kn">${esc(pr.name)}</span><small>${esc(portTxt(pr).split(' · ')[0])} · ${fmt(pr.kcal * pr.pg / 100)} kcal</small></button>`).join('') + '</div>' +
-      '<div class="small muted" style="margin-top:6px">Dotknij, aby dodać porcję. Każde kolejne dotknięcie dokłada sztukę lub porcję – gramy poprawisz niżej.</div>';
+      '<div class="small muted" style="margin-top:6px">Dotknij, aby dodać porcję. Każde kolejne dotknięcie dokłada sztukę lub porcję – listę i gramy poprawisz wyżej, w „Twoim posiłku”.</div>';
     $('kBack').onclick = () => { kGroup = null; renderKiosk(); };
     box.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => kAdd(PRODS[+b.dataset.pi]));
     kBadges();

@@ -1,4 +1,4 @@
-# Talerzyk 2.6
+# Talerzyk 2.7
 
 Licznik kalorii ze zdjęcia posiłku, wydzielony z aplikacji „Nawyki i Talerz” jako osobna, publiczna aplikacja.
 Adres: **https://talerzyk.radomskolastminute.pl/**
@@ -12,6 +12,11 @@ Adres: **https://talerzyk.radomskolastminute.pl/**
 - instalacja na telefonie (PWA), działanie offline, skróty z ikony „Dodaj posiłek” i „Dodaj wodę”.
 
 Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocnej ustawia się teraz w Profilu, import przyjmuje też kopię z aplikacji „Nawyki i Talerz”.
+
+## Nowości w 2.7: czytelniejsze okno posiłku i nowy film
+- W oknie „Nowy posiłek” lista **🧾 Twój posiłek** (rozpoznane produkty, gramy, kcal, „Zakończ posiłek”) jest teraz **zaraz pod kafelkami „Z AI”**, nad sekcją „Bez AI”. Wcześniej leżała pod wszystkimi kategoriami kasy samoobsługowej i trudno ją było znaleźć.
+- Zmiana dotyczy tylko kolejności w `app.html` (blok `#result`), bez zmian w zapisie danych.
+- Nowy film na stronie startowej (`film.mp4`, 720×1280, ok. 5 MB); adres z `?v=2.7`, żeby przeglądarki pobrały nową wersję.
 
 ## Nowości w 2.5: witaminy i kolorowy talerz
 - W zakładce **Historia** są dwie nowe karty.
@@ -108,6 +113,7 @@ Każda paczka ode mnie ma już ustawiony nowy numer w 4 miejscach: `version.json
 
 ## Historia wersji
 - **2.6** – strona startowa: poprawione rozciągnięte zdjęcia, nowe czyste zrzuty i pasek 5 ekranów w ramkach telefonu (bilans, posiłki, płyny, witaminy, kolorowy talerz) ze strzałkami
+- **2.7** – lista posiłku zaraz pod „Z AI” (nad „Bez AI”), nowy film na stronie startowej
 - **2.5** – witaminy i minerały (błonnik, C, wapń, żelazo, B12, podpowiedź o witaminie D) oraz kolorowy talerz w Historii; nowy plik `skladniki.js`
 - **2.4** – zdjęcia strony startowej przeniesione z folderu `img/` do głównego folderu (łatwiejsze wgrywanie na GitHuba – bez podfolderów)
 - **2.3** – przejście z aplikacji na stronę startową: dotknięcie logo „Talerzyk.” w nagłówku albo kafelek „O Talerzyku” w zakładce Poleć; na stronie startowej przycisk „Wróć do aplikacji”
