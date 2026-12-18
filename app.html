@@ -100,6 +100,21 @@
     .stat{font-size:14px}
   }
   .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .mr{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;-webkit-tap-highlight-color:transparent}
+  .mr:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+  .mrr{position:relative;width:66px;height:66px}
+  .mrr svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .mrr circle{fill:none;stroke:var(--line);stroke-width:7}
+  .mrr circle.a{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;transition:stroke-dashoffset .5s,stroke .5s}
+  .mrr b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:15px;font-weight:700;white-space:nowrap}
+  a.hlp{font-size:15px;font-weight:400;text-decoration:none;color:var(--muted)}
+  .help details{border-top:1px solid var(--line);padding:9px 0}
+  .help summary{cursor:pointer;font-weight:700}
+  .help details p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+  .mr .ml{font-size:12px;font-weight:600;margin-top:4px}
+  .mr .ms{font-size:11px;color:var(--muted);white-space:nowrap}
+  .mr.over .mrr b,.mr.over .ms{color:var(--warn)}
   .macro .bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
   .macro .bar i{display:block;height:100%}
   .row{display:flex;gap:10px;align-items:center}
@@ -536,29 +551,29 @@
           <div class="stat"><span class="muted">👟 Ruch</span><b id="sSteps">+0</b></div>
         </div>
       </div>
-      <div class="macros">
-        <div class="macro"><div class="small muted">Białko</div><b id="mP">0 g</b><div class="bar"><i id="bP" style="background:var(--p);width:0"></i></div></div>
-        <div class="macro"><div class="small muted">Węglowodany</div><b id="mC">0 g</b><div class="bar"><i id="bC" style="background:var(--c);width:0"></i></div></div>
-        <div class="macro"><div class="small muted">Tłuszcz</div><b id="mF">0 g</b><div class="bar"><i id="bF" style="background:var(--f);width:0"></i></div></div>
+      <div class="rings" id="rings">
+        <button class="mr" id="rP" data-h="kcal" aria-label="Białko"><span class="mrr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="a" cx="32" cy="32" r="26"/></svg><b></b></span><span class="ml">Białko</span><span class="ms"></span></button>
+        <button class="mr" id="rC" data-h="kcal" aria-label="Węgle"><span class="mrr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="a" cx="32" cy="32" r="26"/></svg><b></b></span><span class="ml">Węgle</span><span class="ms"></span></button>
+        <button class="mr" id="rF" data-h="kcal" aria-label="Tłuszcz"><span class="mrr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="a" cx="32" cy="32" r="26"/></svg><b></b></span><span class="ml">Tłuszcz</span><span class="ms"></span></button>
+        <button class="mr" id="rV" data-h="veg" aria-label="Warzywa"><span class="mrr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="a" cx="32" cy="32" r="26"/></svg><b></b></span><span class="ml">Warzywa</span><span class="ms"></span></button>
+        <button class="mr" id="rS" data-h="veg" aria-label="Cukier"><span class="mrr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="a" cx="32" cy="32" r="26"/></svg><b></b></span><span class="ml">Cukier</span><span class="ms"></span></button>
+        <button class="mr" id="rD" data-h="water" aria-label="Napoje"><span class="mrr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="a" cx="32" cy="32" r="26"/></svg><b></b></span><span class="ml">Napoje</span><span class="ms"></span></button>
       </div>
-      <div class="actrow">
+    </div>
+
+    <!-- ruch: kroki i trening -->
+    <div class="card" id="moveCard" data-k="move" data-title="👟 Kroki i trening">
+      <div class="actrow" style="margin-top:0">
         <label class="actin" title="Kroki"><span>👟</span><input id="steps" type="number" inputmode="numeric" min="0" step="100" placeholder="kroki"></label>
-        <label class="actin" title="Trening (kcal)"><span>🏋️</span><input id="extra" type="number" inputmode="numeric" min="0" step="10" placeholder="trening kcal"></label>
+        <label class="actin" title="Trening (kcal)"><span>🏋️</span><input id="extra" type="number" inputmode="numeric" min="0" step="10" placeholder="kcal"></label>
         <button class="iconbtn" id="calcToggle" aria-label="Szczegóły limitu" title="Szczegóły limitu">ⓘ</button>
       </div>
       <div class="calc hidden" id="calcBox"></div>
     </div>
 
-    <!-- jakość dnia -->
-    <div class="card quality" id="qualityCard" data-k="quality" data-title="🥦 Jakość jedzenia">
-      <div class="q" id="qVeg"><div class="qi">🥦</div><div class="qv"><b></b><span></span></div><div class="bar"><i></i></div></div>
-      <div class="q" id="qSugar"><div class="qi">🍬</div><div class="qv"><b></b><span></span></div><div class="bar"><i></i></div></div>
-      <div class="q" id="qDrink"><div class="qi">💧</div><div class="qv"><b></b><span></span></div><div class="bar"><i></i></div></div>
-    </div>
-
     <!-- płyny -->
     <div class="card" id="waterCard" data-k="water" data-title="💧 Płyny">
-      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">💧 Płyny</h2><button class="iconbtn" id="wUndo" title="Cofnij ostatni" aria-label="Cofnij ostatni napój">↶</button></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">💧 Płyny <a href="#" data-help="water" class="hlp">ⓘ</a></h2><button class="iconbtn" id="wUndo" title="Cofnij ostatni" aria-label="Cofnij ostatni napój">↶</button></div>
       <div class="water-top" style="margin-top:8px">
         <div class="glass" aria-hidden="true"><div class="fill" id="wFill" style="height:0"></div></div>
         <div style="flex:1;min-width:0">
@@ -608,40 +623,43 @@
       <div class="tip" id="mvTip"></div>
       <div class="badges" id="mvBadges"></div>
     </div>
-    <div class="small muted cardhint" id="cardHint">↕️ Przytrzymaj dłużej puste miejsce lub tytuł karty i przesuń, aby zmienić kolejność kart. <a href="#" id="cardReset">Przywróć domyślną</a></div>
+    <div class="small muted cardhint" id="cardHint">↕️ Przytrzymaj kartę i przesuń · <a href="#" id="cardReset">kolejność domyślna</a></div>
   </section>
 
   <!-- ================= HISTORIA ================= -->
   <section id="tab-history" class="hidden">
-    <div class="card">
+    <div class="seg seg3" id="histSeg" role="tablist" aria-label="Część historii">
+      <button data-h="kcal" role="tab">🔥 Kalorie</button><button data-h="veg" role="tab">🥦 Jakość</button><button data-h="water" role="tab">💧 Płyny</button>
+    </div>
+    <div class="card" data-h="kcal">
       <h2>🍽️ Kalorie – 14 dni</h2>
       <div class="small muted" style="margin-bottom:10px" id="avgBal">–</div>
       <div class="hist" id="hist"></div>
     </div>
-    <div class="card">
+    <div class="card" data-h="veg">
       <h2>🥦 Warzywa i owoce</h2>
       <div class="small muted" style="margin-bottom:6px" id="vegHistSum"></div>
       <div id="vegHist"></div>
     </div>
-    <div class="card">
+    <div class="card" data-h="veg">
       <h2>🥕 Witaminy i minerały – 7 dni</h2>
       <div id="nutrBox"></div>
     </div>
-    <div class="card">
+    <div class="card" data-h="veg">
       <h2>🌈 Kolorowy talerz – 7 dni</h2>
       <div id="colorBox"></div>
     </div>
-    <div class="card">
+    <div class="card" data-h="veg">
       <h2>🍬 Cukry wolne</h2>
       <div class="small muted" style="margin-bottom:6px" id="sugHistSum"></div>
       <div id="sugHist"></div>
     </div>
-    <div class="card">
+    <div class="card" data-h="water">
       <h2>💧 Płyny</h2>
       <div class="small muted" style="margin-bottom:6px" id="wHistSum">–</div>
       <div id="wHist"></div>
     </div>
-    <div class="card">
+    <div class="card" data-h="kcal">
       <h2>⚖️ Waga</h2>
       <div id="weightChart"></div>
       <div class="row" style="margin-top:10px">
@@ -656,11 +674,11 @@
     <div class="card welcome hidden" id="welcomeCard">
       <h2>👋 Witaj w Talerzyku!</h2>
       <ul class="wl">
-        <li>📷 <b>Zrób zdjęcie posiłku</b> albo powiedz, co jesz – policzę kalorie, białko i cukier.</li>
-        <li>💧 Woda, 👟 kroki i ⚖️ waga w jednym miejscu, z dziennym limitem na odchudzanie.</li>
-        <li>🔒 <b>Bez konta i za darmo.</b> Wszystko zostaje w Twoim telefonie.</li>
+        <li>📷 🎤 ✍️ <b>Zdjęcie, głos lub tekst</b> → kalorie, białko, cukier</li>
+        <li>💧 👟 ⚖️ Woda, kroki, waga i dzienny limit</li>
+        <li>🔒 <b>Bez konta, za darmo</b> – dane tylko w telefonie</li>
       </ul>
-      <div class="small muted">Zacznij od profilu poniżej. Kalorie policzysz od razu, wpisując, co jesz (np. „2 jajka, kromka chleba”) – mam listę ponad 200 produktów i dań. Do liczenia ze zdjęć potrzebny jest darmowy klucz Google:</div>
+      <div class="small muted">👇 Uzupełnij profil. Tekst i głos działają od razu, zdjęcia – z darmowym kluczem Google.</div>
       <button class="btn block" data-kw style="margin-top:10px">🔑 Włącz liczenie ze zdjęć (2 min)</button>
     </div>
     <div class="card" id="profileCard">
@@ -758,7 +776,7 @@
 
     <div class="card">
       <h2>💾 Kopia danych</h2>
-      <div class="small muted" style="margin-bottom:10px">Zapisz plik w bezpiecznym miejscu (Dysk Google, e-mail do siebie). Wczytasz tu kopię Talerzyka, Talerza albo aplikacji Nawyki i Talerz.</div>
+      <div class="small muted" style="margin-bottom:10px">☁️ Trzymaj plik na Dysku lub w e-mailu. Wczytasz też kopię z Talerza i Nawyków.</div>
       <div class="row"><button class="btn ghost" id="exportBtn">⬇️ Zapisz kopię</button><label class="btn ghost" for="importFile" style="display:inline-block">⬆️ Wczytaj</label></div>
       <input type="file" id="importFile" accept="application/json,.json" class="hidden">
     </div>
@@ -767,10 +785,20 @@
 
   <!-- ================= POLEĆ ================= -->
   <section id="tab-share" class="hidden">
-    <a class="card aboutlink" href="./?o"><span class="ai">ℹ️</span><span><b>O Talerzyku</b><small>Strona startowa: film, jak to działa, pytania, regulamin</small></span><span class="go">›</span></a>
+    <a class="card aboutlink" href="./?o"><span class="ai">ℹ️</span><span><b>O Talerzyku</b><small>Film, pytania, regulamin</small></span><span class="go">›</span></a>
+    <div class="card help" id="helpCard">
+      <h2>❓ Jak to działa</h2>
+      <details id="help-limit"><summary>🎯 Limit kalorii</summary><p>Podstawowa przemiana materii (wzór Mifflina) × aktywność w ciągu dnia, plus kroki i trening, minus deficyt na wybrane tempo chudnięcia. Limit nie spada poniżej 1500 kcal (mężczyźni) i 1200 kcal (kobiety). Szczegóły dnia: ⓘ przy krokach.</p></details>
+      <details id="help-rings"><summary>⭕ Kółka na ekranie Dziś</summary><p><b>Białko, węgle, tłuszcz</b> – zjedzone / dzienny cel. Białko 1,6 g na kg, tłuszcz 30% limitu, reszta to węglowodany.<br><b>Warzywa</b> – warzywa, owoce i strączki, cel 400 g.<br><b>Cukier</b> – cukry wolne (dodany cukier, miód, syropy, soki), limit 30 g. Po przekroczeniu kółko robi się czerwone.<br><b>Napoje</b> – ile procent wypitych napojów to dobre wybory (zielone kropki).<br>Dotknij kółka, aby zobaczyć historię.</p></details>
+      <details id="help-water"><summary>💧 Płyny</summary><p>Cel rośnie z wagą i krokami. Kawa i alkohol nie liczą się do nawodnienia – pokazuję je osobno jako „poza bilansem”. Kropki przy napojach: zielona – dobry wybór, żółta – z umiarem, czerwona – ograniczaj.</p></details>
+      <details id="help-fast"><summary>🌙 Przerwa nocna</summary><p>Czas od ostatniego posiłku wczoraj do pierwszego dziś. Woda, czarna kawa i herbata nie przerywają postu. Godzinę posiłku poprawisz, dotykając jej na liście (✎).</p></details>
+      <details id="help-vit"><summary>🥕 Witaminy i kolorowy talerz</summary><p>Średnia z poprzednich 7 dni z posiłkami, bez dzisiaj, bo dzień jeszcze trwa. Wartości są szacunkowe i liczone tylko z produktów rozpoznanych na liście Talerzyka – procent pokazuje, jaką część kalorii udało się rozpoznać. Gdy jest niski, wynik może być zaniżony. To nie jest porada medyczna.</p></details>
+      <details id="help-cards"><summary>↕️ Kolejność kart</summary><p>Na ekranie Dziś przytrzymaj tytuł lub puste miejsce karty i przesuń ją. Domyślną kolejność przywrócisz linkiem pod kartami.</p></details>
+    </div>
+
     <div class="card">
       <h2>📤 Poleć Talerzyk</h2>
-      <p class="small" style="margin:0 0 12px">Znasz kogoś, kto liczy kalorie albo chce pić więcej wody? Wyślij mu Talerzyk – działa w telefonie, bez konta i za darmo.</p>
+      <p class="small" style="margin:0 0 12px">Wyślij znajomym – za darmo, bez konta.</p>
       <button class="btn block" id="shNative">📤 Udostępnij</button>
       <div class="sharegrid">
         <a class="btn shb fb" id="shFb" target="_blank" rel="noopener">Facebook</a>
@@ -778,13 +806,13 @@
         <a class="btn shb wa" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
         <button class="btn ghost shb" id="shCopy">🔗 Kopiuj link</button>
       </div>
-      <div class="qrbox"><img src="qr.png" width="180" height="180" alt="Kod QR z adresem Talerzyka"><div class="small muted">Pokaż kod QR – ktoś zeskanuje go aparatem i od razu otworzy Talerzyk.</div></div>
+      <div class="qrbox"><img src="qr.png" width="180" height="180" alt="Kod QR z adresem Talerzyka"><div class="small muted">📷 Zeskanuj aparatem, by otworzyć.</div></div>
       <div class="small muted" id="shUrl" style="text-align:center;word-break:break-all"></div>
     </div>
 
     <div class="card">
       <h2>☕ Wesprzyj</h2>
-      <p class="small" style="margin:0 0 10px">Talerzyk jest darmowy i bez reklam. Jeśli Ci pomaga, możesz postawić autorowi kawę.</p>
+      <p class="small" style="margin:0 0 10px">Bez reklam i za darmo. Pomaga? Postaw autorowi kawę.</p>
       <a class="btn block" href="https://buycoffee.to/radomskolastminute" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:block">☕ Postaw kawę</a>
     </div>
 
@@ -797,7 +825,7 @@
 
     <div class="card">
       <h2>🔒 Prywatność</h2>
-      <p class="small" style="margin:0 0 10px">Talerzyk nie ma kont ani serwera. Posiłki, waga i ustawienia są zapisane tylko w pamięci tej przeglądarki. Zdjęcie posiłku trafia wyłącznie do dostawcy AI, którego klucz wkleisz (Google Gemini lub Anthropic Claude), i tylko w chwili liczenia kalorii. Klucz zostaje w telefonie.</p>
+      <p class="small" style="margin:0 0 10px">📱 Bez kont i serwera – wszystko w tej przeglądarce. 📷 Zdjęcie idzie tylko do Twojego dostawcy AI (Gemini lub Claude), w chwili liczenia. 🔑 Klucz zostaje w telefonie.</p>
       <div class="small"><a href="./?o#faq">Pytania i odpowiedzi</a> · <a href="./?o#regulamin">Regulamin</a> · <a href="./?o#prywatnosc">Polityka prywatności</a> · <a href="./?o">O aplikacji</a> · <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a></div>
     </div>
     <div class="small muted foot">Strona prywatna, niezwiązana z żadną instytucją. Wyniki są szacunkowe i nie zastępują porady dietetyka ani lekarza. Talerzyk <span id="appVer2"></span></div>
@@ -907,7 +935,7 @@
 <script src="pamiec.js?v=2.7"></script>
 <script>
 (() => {
-  const APP_VERSION = '2.7';
+  const APP_VERSION = '2.8';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -1115,7 +1143,7 @@
     box.classList.remove('hidden');
     const lastP = P.length ? P[P.length - 1] : null, firstT = T.length ? T[0] : null, lastT = T.length ? T[T.length - 1] : null;
     const dn = isToday ? 'dziś' : 'tego dnia', pn = isToday ? 'wczoraj' : 'dzień wcześniej';
-    let h = `<div class="fh"><h2 style="margin:0">🌙 Przerwa nocna</h2><span class="muted small">cel postu ${g} h</span></div>`;
+    let h = `<div class="fh"><h2 style="margin:0">🌙 Przerwa nocna</h2><span class="muted small">cel ${g} h · <a href="#" data-help="fast">ⓘ</a></span></div>`;
     if (lastP != null) {
       h += `<div class="frow"><span>Ostatni posiłek ${pn}</span><b>${fromMin(lastP)}</b></div>`;
       let gap = null, live = false;
@@ -1126,12 +1154,11 @@
         h += `<div class="fgap ${ok ? 'ok' : live ? 'live' : 'short'}">${live ? '⏳ Trwa post: ' : 'Odstęp: '}${hmTxt(gap)}${ok ? ' ✅' : live ? '' : ' · do celu zabrakło ' + hmTxt(G - gap)}</div>`;
         h += `<div class="fbar" title="0–24 h, kreska = cel"><i style="width:${Math.min(100, gap / 1440 * 100).toFixed(1)}%"></i><s style="left:${Math.min(100, G / 1440 * 100).toFixed(1)}%"></s></div>`;
         if (live) h += `<div class="small muted">${ok ? `Cel ${g} h osiągnięty – możesz zjeść, kiedy zechcesz.` : `Do ${g} h zostało ${hmTxt(G - gap)} – możesz zjeść od <b>${clockOf(lastP + G)}</b>.`}</div>`;
-        if (gap > 30 * 60) h += `<div class="small muted">Bardzo długa przerwa – sprawdź, czy wszystkie posiłki są zapisane.</div>`;
+        if (gap > 30 * 60) h += `<div class="small muted">⚠️ Bardzo długo – brakuje posiłku?</div>`;
       }
-    } else h += `<div class="small muted">Brak zapisanych posiłków z poprzedniego dnia – przerwa nocna policzy się, gdy zapiszesz kolację.</div>`;
+    } else h += `<div class="small muted">Brak kolacji z wczoraj – zapisz ją, by policzyć przerwę.</div>`;
     if (T.length >= 2) h += `<div class="frow" style="margin-top:6px"><span>Okno jedzenia ${dn}</span><b>${fromMin(firstT)}–${fromMin(lastT)} <span class="muted small">(${hmTxt(lastT - firstT)})</span></b></div>`;
     if (isToday && lastT != null) { const tg = lastT + G; h += `<div class="small" style="margin-top:6px">Jeśli ${fromMin(lastT)} to ostatni posiłek, ${g} h minie <b>${tg >= 1440 ? 'jutro' : 'dziś'} o ${clockOf(tg)}</b>${now > lastT ? `<span class="muted"> · od ostatniego posiłku: ${hmTxt(now - lastT)}</span>` : ''}.</div>`; }
-    h += `<div class="small muted" style="margin-top:6px">Woda, czarna kawa i herbata nie przerywają postu. Godzinę posiłku poprawisz, dotykając jej na liście (✎).</div>`;
     box.innerHTML = h;
   }
   // poprawa godziny posiłku (np. gdy zapisujesz go później)
@@ -1179,9 +1206,9 @@
       arc.style.strokeDashoffset = L; $('calcBox').innerHTML = '';
     }
     const pT = c ? c.proteinTarget : 100, fT = c ? Math.round(c.limit*0.3/9) : 60, cT = c ? Math.max(1, Math.round((c.limit - pT*4 - fT*9)/4)) : 200;
-    $('mP').textContent = `${r0(t.p)} / ${pT} g`; $('bP').style.width = Math.min(100, t.p/pT*100) + '%';
-    $('mC').textContent = `${r0(t.c)} / ${cT} g`; $('bC').style.width = Math.min(100, t.c/cT*100) + '%';
-    $('mF').textContent = `${r0(t.f)} / ${fT} g`; $('bF').style.width = Math.min(100, t.f/fT*100) + '%';
+    ring('rP', r0(t.p), `/ ${pT} g`, t.p / pT, 'var(--p)');
+    ring('rC', r0(t.c), `/ ${cT} g`, t.c / cT, 'var(--c)');
+    ring('rF', r0(t.f), `/ ${fT} g`, t.f / fT, t.f > fT * 1.1 ? 'var(--warn)' : 'var(--f)', t.f > fT * 1.1);
 
     renderQuality();
     renderMeals(t);
@@ -1192,18 +1219,23 @@
   let mvT;
   $('calcToggle').onclick = () => $('calcBox').classList.toggle('hidden');
 
+  // małe kółko: wartość w środku, cel pod spodem; over = przekroczony limit
+  function ring(id, val, sub, frac, col, over){
+    const el = $(id); if (!el) return;
+    el.querySelector('b').textContent = val; el.querySelector('.ms').textContent = sub;
+    const a = el.querySelector('circle.a'); a.style.strokeDashoffset = 163.4 * (1 - clamp(frac || 0, 0, 1)); a.style.stroke = col;
+    el.classList.toggle('over', !!over);
+    el.setAttribute('aria-label', `${el.querySelector('.ml').textContent}: ${val} ${sub}`);
+  }
   function renderQuality(){
     const f = foodStats(day), ds = drinkStats(day);
-    const set = (id, val, unit, max, pct, col, cap) => {
-      const el = $(id); el.querySelector('b').textContent = val; el.querySelector('span').textContent = cap;
-      const bar = el.querySelector('.bar i'); bar.style.width = clamp(pct, 0, 100) + '%'; bar.style.background = col;
-    };
-    set('qVeg', `${fmt(f.veg)} g`, '', VEG_GOAL, f.veg / VEG_GOAL * 100, f.veg >= VEG_GOAL ? TIER_COL[5] : f.veg >= 200 ? TIER_COL[4] : TIER_COL[3], `warzyw i owoców / ${VEG_GOAL} g`);
+    ring('rV', fmt(f.veg), `/ ${VEG_GOAL} g`, f.veg / VEG_GOAL, f.veg >= VEG_GOAL ? TIER_COL[5] : f.veg >= 200 ? TIER_COL[4] : TIER_COL[3]);
     const sr = f.sug / SUGAR_MAX;
-    set('qSugar', `${fmt(f.sug)} g`, '', SUGAR_MAX, sr * 100, sr < .6 ? TIER_COL[5] : sr <= 1 ? TIER_COL[2] : TIER_COL[1], `cukru / max ${SUGAR_MAX} g`);
+    ring('rS', fmt(f.sug), `max ${SUGAR_MAX} g`, sr, sr < .6 ? TIER_COL[5] : sr <= 1 ? TIER_COL[2] : TIER_COL[1], sr > 1);
     const q = ds.quality;
-    set('qDrink', q == null ? '–' : q + '%', '', 100, q || 0, q == null ? 'var(--line)' : q >= 80 ? TIER_COL[5] : q >= 50 ? TIER_COL[3] : TIER_COL[1], 'dobrych napojów');
+    ring('rD', q == null ? '–' : q + '%', 'dobrych', (q || 0) / 100, q == null ? 'var(--line)' : q >= 80 ? TIER_COL[5] : q >= 50 ? TIER_COL[3] : TIER_COL[1]);
   }
+  document.querySelectorAll('#rings .mr').forEach(b => b.onclick = () => { histPart = b.dataset.h; showTab('history'); });
 
   // ikona posiłku bez zdjęcia: ikona produktu, który ma w nim najwięcej kalorii
   function mealIcon(m){
@@ -1249,7 +1281,7 @@
     });
     if (ds.kcal >= 1) {
       const el = document.createElement('div'); el.className = 'meal';
-      el.innerHTML = `<div class="ph">🥤</div><div class="info"><div class="name">Napoje <span class="small muted">(${day.drinks.length})</span></div><div class="small muted">🍬 ${fmt(ds.sug)} g cukru · <a href="#">zobacz i usuń w Płynach ›</a></div></div><div class="kc">${fmt(ds.kcal)}</div><div style="width:68px"></div>`;
+      el.innerHTML = `<div class="ph">🥤</div><div class="info"><div class="name">Napoje <span class="small muted">(${day.drinks.length})</span></div><div class="small muted">🍬 ${fmt(ds.sug)} g cukru · <a href="#">Płyny ›</a></div></div><div class="kc">${fmt(ds.kcal)}</div><div style="width:68px"></div>`;
       el.querySelector('a').onclick = e => { e.preventDefault(); $('wListBox').open = true; $('wListBox').scrollIntoView({ behavior:'smooth', block:'center' }); };
       box.appendChild(el);
     }
@@ -1283,16 +1315,26 @@
   // nawigacja
   $('prevDay').onclick = () => { const d = parseKey(dayKey); d.setDate(d.getDate()-1); loadDay(keyOf(d)); };
   $('nextDay').onclick = () => { if (dayKey >= todayKey()) return; const d = parseKey(dayKey); d.setDate(d.getDate()+1); loadDay(keyOf(d)); };
+  // historia podzielona na części; wybór zapamiętany
+  let histPart = (() => { try { return localStorage.getItem('talerz:hist') || 'kcal'; } catch { return 'kcal'; } })();
+  function applyHistPart(){
+    document.querySelectorAll('#histSeg button').forEach(b => { const on = b.dataset.h === histPart; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('#tab-history > .card[data-h]').forEach(c => c.classList.toggle('hidden', c.dataset.h !== histPart));
+    try { localStorage.setItem('talerz:hist', histPart); } catch {}
+  }
+  document.querySelectorAll('#histSeg button').forEach(b => b.onclick = () => { histPart = b.dataset.h; applyHistPart(); window.scrollTo(0, 0); });
   function showTab(t){
     document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
     ['today','history','share','profile'].forEach(x => $('tab-'+x).classList.toggle('hidden', x !== t));
     $('fab').classList.toggle('hidden', t !== 'today');
     $('datenav').style.visibility = t === 'today' ? 'visible' : 'hidden';
-    if (t === 'history') renderHistory();
+    if (t === 'history') { applyHistPart(); renderHistory(); }
     if (t === 'profile') { fillProfile(); fillAi(); updateInstallUi(); }
     window.scrollTo(0,0);
   }
   document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  // ⓘ w treści: otwiera odpowiedni punkt „Jak to działa” w Profilu
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-help]'); if (!a) return; e.preventDefault(); showTab('share'); const d = $('help-' + a.dataset.help); if (d) { d.open = true; setTimeout(() => window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - 90, behavior:'instant' }), 250); } });
   $('goProfile').onclick = e => { e.preventDefault(); showTab('profile'); };
 
   // ---------- PROFIL (zapis automatyczny) ----------
@@ -1477,7 +1519,7 @@
     const tPts = ws.length >= 3 ? ws.map(w => `${x(w)},${y(Math.min(max, Math.max(min, avgAt(w))))}`).join(' ') : '';
     const tr = weightTrend(all);
     const trTxt = tr ? `<div class="wtrend">${tr.rate == null ? '📊' : tr.rate < -0.05 ? '📉' : tr.rate > 0.05 ? '📈' : '➡️'} Średnia 7 dni: ${fmt1(tr.avg7)} kg` +
-      (tr.rate != null ? ` · tempo ${tr.rate > 0 ? '+' : ''}${fmt1(tr.rate)} kg/tydz.` + (tr.eta ? ` · cel za ok. ${tr.eta} tyg.` : '') : ` <span class="muted" style="font-weight:400">· tempo pojawi się po tygodniu ważenia (min. 3 wpisy)</span>`) + `</div>` : '';
+      (tr.rate != null ? ` · tempo ${tr.rate > 0 ? '+' : ''}${fmt1(tr.rate)} kg/tydz.` + (tr.eta ? ` · cel za ok. ${tr.eta} tyg.` : '') : ` <span class="muted" style="font-weight:400">· tempo po tygodniu (3 ważenia)</span>`) + `</div>` : '';
     const area = ws.length > 1 ? `<polygon points="${x(ws[0])},${H-B} ${pts} ${x(ws[ws.length-1])},${H-B}" fill="var(--accent)" opacity=".10"/>` : '';
     const sel = ws.find(w => w.date === wSel) || ws[ws.length-1];
     const si = ws.indexOf(sel), prev = si > 0 ? ws[si-1] : null;
@@ -1586,7 +1628,7 @@
     $('pSearch').value = ''; $('pRes').innerHTML = '';
     const hasKey = hasAnyKey(aiCfg());
     $('aiBadge').innerHTML = hasKey ? '<span class="status-ok">✓ włączone</span>' : '<a href="#" data-kw>🔑 włącz za darmo (2 min)</a>';
-    if (!hasKey) $('aiStatus').innerHTML = '<span class="muted">Bez klucza AI opis i mowę policzę z listy produktów. Zdjęcia wymagają klucza.</span>';
+    if (!hasKey) $('aiStatus').innerHTML = '<span class="muted">✍️ 🎤 bez klucza · 📷 z kluczem</span>';
     bindKw($('aiBadge'));
     kGroup = null; renderKiosk(); renderTotals();
     $('sheetBg').classList.add('open');
@@ -1644,7 +1686,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const st = $('aiStatus');
     if (!hasAnyKey(aiCfg())) {
       if (desc) { localAnalyze(desc); return; }
-      st.innerHTML = '📸 Zdjęcie zapisze się przy posiłku. Żeby kalorie liczyły się ze zdjęcia, <a href="#" data-kw>🔑 włącz darmowy klucz (2 min)</a>.<br>Albo wpisz wyżej, co jest na talerzu (np. „schabowy, ziemniaki, mizeria”) i dotknij ➜.';
+      st.innerHTML = '📸 Zdjęcie zapisane. Kalorie ze zdjęcia: <a href="#" data-kw>🔑 darmowy klucz (2 min)</a>.<br>Albo wpisz wyżej, co jest na talerzu, i dotknij ➜.';
       bindKw(st); $('hint').focus();
       return;
     }
@@ -1778,7 +1820,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   $('addItem').onclick = () => {
     const box = document.createElement('div'); box.className = 'card mform';
     box.innerHTML = `<b>✍️ Własny produkt</b>
-      <div class="small muted" style="margin:4px 0 10px">Gdy produktu nie ma na liście: przepisz wartości z etykiety opakowania – tabela „wartość odżywcza w 100 g”. Wystarczą nazwa, gramy i kcal.</div>
+      <div class="small muted" style="margin:4px 0 10px">🏷️ Przepisz z etykiety (na 100 g). Wystarczą nazwa, gramy i kcal.</div>
       <div class="grid2">
       <label class="pf" style="grid-column:1/-1"><span>Nazwa</span><input type="text" data-k="name" placeholder="np. baton musli"></label>
       <label class="pf"><span>Ile zjadłeś (g)</span><input type="number" inputmode="numeric" data-k="grams" value="100"></label>
@@ -1871,7 +1913,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     $('wFill').style.height = Math.min(100, d / g * 100) + '%';
     const left = Math.max(0, g - d);
     const skip = ds.total - d;
-    $('wSub').textContent = (left ? `zostało ${fmt(left)} ml` : '🎉 cel osiągnięty') + (skip > 0 ? ` · ☕🍺 ${fmt(skip)} ml kawy i alkoholu nie liczę` : '');
+    $('wSub').textContent = (left ? `zostało ${fmt(left)} ml` : '🎉 cel osiągnięty') + (skip > 0 ? ` · ☕🍺 ${fmt(skip)} ml poza bilansem` : '');
     $('wUndo').style.visibility = day.drinks.length ? 'visible' : 'hidden';
     // skład napojów
     $('wMix').innerHTML = ds.total ? `<div class="mixbar">${[5,4,3,2,1].map(t => ds.byTier[t] ? `<i style="width:${ds.byTier[t]/ds.total*100}%;background:${TIER_COL[t]}" title="${TIER_NAME[t]}: ${fmt(ds.byTier[t])} ml"></i>` : '').join('')}</div>` : '';
@@ -2684,11 +2726,15 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   }
 
   // ---------- KOLEJNOŚĆ KART NA EKRANIE DZIŚ (przytrzymaj i przesuń) ----------
-  const CARD_DEF = ['sum', 'quality', 'water', 'meals', 'fast', 'motiv'];
+  const CARD_DEF = ['sum', 'move', 'water', 'meals', 'fast', 'motiv'];
   function cardOrd(){
     let o = profile && profile.cardOrd;
     if (!o) { try { o = JSON.parse(localStorage.getItem('talerz:cards') || 'null'); } catch {} }
-    return Array.isArray(o) ? o : CARD_DEF;
+    if (!Array.isArray(o)) return CARD_DEF;
+    // nowe karty (np. 'move') wstaw za kartą, która stoi przed nimi domyślnie
+    o = o.slice();
+    CARD_DEF.forEach((k, i) => { if (o.includes(k)) return; const prev = CARD_DEF[i - 1], j = prev ? o.indexOf(prev) : -1; o.splice(j < 0 ? (i ? o.length : 0) : j + 1, 0, k); });
+    return o;
   }
   function applyCardOrder(){
     const sec = $('tab-today'); if (!sec) return;
@@ -2821,10 +2867,10 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const days = past.length ? past : all;
     const month = new Date().getMonth() + 1, dSeason = month >= 9 || month <= 4;
     const fish = all.reduce((a, d) => a + d.fish, 0);
-    const vitD = `<div class="nd">☀️ <b>Witamina D</b> – z jedzenia trudno ją dostarczyć (głównie tłuste ryby morskie i jajka). Ryby w tym tygodniu: <b>${fish}×</b>${fish < 2 ? ' – zalecane są 2 porcje w tygodniu' : ' 👍'}. ${dSeason ? 'Od września do kwietnia słońca jest za mało, dlatego w Polsce zalecana jest suplementacja – dawkę dobierz z lekarzem lub farmaceutą.' : 'Latem powstaje w skórze – wystarczy ok. 15 minut słońca dziennie na odkryte ręce i nogi.'}</div>`;
+    const vitD = `<div class="nd">☀️ <b>Witamina D</b> · 🐟 ryby w tygodniu: <b>${fish}×</b>${fish < 2 ? ' (cel 2×)' : ' 👍'}<br>${dSeason ? '💊 Wrzesień–kwiecień: suplementacja, dawka z lekarzem lub farmaceutą.' : '🌞 Latem ok. 15 min słońca dziennie.'}</div>`;
     if (!days.length) {
-      box.innerHTML = `<div class="small muted">Dodawaj posiłki – po kilku dniach zobaczysz tu, czy jesz wystarczająco błonnika, witaminy C, wapnia, żelaza i witaminy B12.</div>${vitD}`;
-      cbox.innerHTML = `<div class="small muted">Tu zobaczysz, ile kolorów warzyw i owoców zjadłeś w tygodniu. Im bardziej kolorowo, tym więcej różnych witamin.</div>`;
+      box.innerHTML = `<div class="small muted">🍽️ Dodawaj posiłki – ocena pojawi się po kilku dniach.</div>${vitD}`;
+      cbox.innerHTML = `<div class="small muted">🌈 Więcej kolorów warzyw i owoców = więcej witamin.</div>`;
       return;
     }
     const n = days.length, kcal = days.reduce((a, d) => a + d.kcal, 0), hit = days.reduce((a, d) => a + d.hit, 0);
@@ -2834,8 +2880,8 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const num = (v, u) => u === 'µg' ? fmt1(v) : fmt(v);
     const worst = rows.slice().sort((a, b) => a.pct - b.pct)[0];
     box.innerHTML = rows.map(r => { const L = lvl(r.pct); return `<div class="nrow"><div class="nn">${r.N.i} ${r.N.n}</div><div class="hbar"><i style="width:${Math.min(100, r.pct)}%;background:${L.c}"></i></div><div class="nv"><b style="color:${L.c}">${L.t}</b><small>${num(r.avg, r.N.u)} / ${num(r.ref, r.N.u)} ${r.N.u}</small></div></div>`; }).join('') +
-      (worst.pct < 80 ? `<div class="ntip">💡 Najmniej było: <b>${worst.N.n.toLowerCase()}</b>. Dodaj np.: ${worst.N.tip}.</div>` : `<div class="ntip">👏 Świetnie – wszystkie składniki na dobrym poziomie. Tak trzymaj!</div>`) + vitD +
-      `<div class="nfoot">${onlyToday ? 'Na razie tylko dzisiaj – dzień jeszcze trwa, pełną ocenę zobaczysz od jutra.' : `Średnio na dzień z ${n} ${n === 1 ? 'poprzedniego dnia' : 'poprzednich dni'} z posiłkami (bez dzisiaj, bo dzień jeszcze trwa).`} Wartości szacunkowe, policzone z produktów rozpoznanych na liście Talerzyka (${Math.round(cover * 100)}% kalorii)${cover < 0.7 ? ' – część posiłków nie została rozpoznana, więc wyniki mogą być zaniżone' : ''}. To nie jest porada medyczna.</div>`;
+      (worst.pct < 80 ? `<div class="ntip">💡 Najmniej było: <b>${worst.N.n.toLowerCase()}</b>. Dodaj np.: ${worst.N.tip}.</div>` : `<div class="ntip">👏 Wszystko na dobrym poziomie!</div>`) + vitD +
+      `<div class="nfoot">${onlyToday ? 'Tylko dziś – pełna ocena od jutra.' : `Średnia z ${n} ${n === 1 ? 'dnia' : 'dni'} (bez dziś)`} · rozpoznano ${Math.round(cover * 100)}% kcal${cover < 0.7 ? ' – wynik może być zaniżony' : ''} · <a href="#" data-help="vit">ⓘ</a></div>`;
     // kolorowy talerz
     const cnt = Object.fromEntries(COLORS.map(c => [c.k, all.filter(d => d.col.has(c.k)).length]));
     const plants = new Set(); all.forEach(d => d.plants.forEach(x => plants.add(x)));
@@ -2843,7 +2889,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const icon = c => { const pr = PRODS.find(x => x.name === c.pr); return pr ? picon(pr.em) : '🥗'; };
     cbox.innerHTML = `<div class="small muted" style="margin-bottom:6px">Kolory: <b style="color:var(--ink)">${got.length} z 5</b> · różnych warzyw, owoców i strączków: <b style="color:var(--ink)">${plants.size}</b></div>
       <div class="cgrid">${COLORS.map(c => `<div class="cg ${cnt[c.k] ? 'on' : 'off'}"><div class="ci">${icon(c)}</div><div class="ct">${c.n}</div><div class="cd">${cnt[c.k] ? cnt[c.k] + ' ' + (cnt[c.k] === 1 ? 'dzień' : 'dni') : 'brak'}</div></div>`).join('')}</div>
-      <div class="ntip">${miss.length ? `🎨 Brakuje: <b>${miss.map(c => c.l).join(', ')}</b>. Spróbuj: ${miss[0].tip}.` : '🌈 Wszystkie kolory w tym tygodniu – brawo! Każdy kolor to inne witaminy i przeciwutleniacze.'}</div>`;
+      <div class="ntip">${miss.length ? `🎨 Brakuje: <b>${miss.map(c => c.l).join(', ')}</b>. Spróbuj: ${miss[0].tip}.` : '🌈 Wszystkie kolory – brawo!'}</div>`;
   }
 
   const NUMW = { pol:.5, polowa:.5, polowka:.5, poltora:1.5, jeden:1, jedna:1, jedno:1, jedna:1, dwa:2, dwie:2, dwoch:2, trzy:3, cztery:4, piec:5, szesc:6, kilka:3, pare:2 };
@@ -2953,7 +2999,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
     const g = GRUPY.find(x => x[0] === kGroup) || ['', '', ''];
     box.innerHTML = `<div class="khead"><button type="button" class="btn ghost" id="kBack">‹ Kategorie</button><b>${g[2]} ${esc(g[1])}</b></div><div class="kgrid">` +
       PRODS.filter(p => p.grp === kGroup).map(pr => `<button type="button" class="ktile" data-pi="${pr.i}"><span class="kb"></span><span class="ke">${picon(pr.em)}</span><span class="kn">${esc(pr.name)}</span><small>${esc(portTxt(pr).split(' · ')[0])} · ${fmt(pr.kcal * pr.pg / 100)} kcal</small></button>`).join('') + '</div>' +
-      '<div class="small muted" style="margin-top:6px">Dotknij, aby dodać porcję. Każde kolejne dotknięcie dokłada sztukę lub porcję – listę i gramy poprawisz wyżej, w „Twoim posiłku”.</div>';
+      '<div class="small muted" style="margin-top:6px">👆 Dotknięcie = +1 porcja. Gramy poprawisz wyżej.</div>';
     $('kBack').onclick = () => { kGroup = null; renderKiosk(); };
     box.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => kAdd(PRODS[+b.dataset.pi]));
     kBadges();
