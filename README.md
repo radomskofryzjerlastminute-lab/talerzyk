@@ -50,7 +50,7 @@ Względem Talerza z Nawyków: usunięte powiązania z Nawykami, cel przerwy nocn
 - Nowe pliki:
   - `film.mp4` (54 s, ok. 4 MB);
   - `okladka.jpg`;
-  - zdjęcia kafelków (`zdjecie.webp`, `lista.webp`, `woda.webp`, `restauracja.webp`, `znajomi.webp`, `talerz.webp`), zrzuty ekranu (`ekran-*.webp`) i `kawa-qr.png` do buycoffee.to/radomskolastminute – wszystko w głównym folderze, bez podfolderów.
+  - zdjęcia kafelków (`zdjecie.webp`, `lista.webp`, `woda.webp`, `restauracja.webp`, `znajomi.webp`, `talerz.webp`), zrzuty ekranu (`ekran-*.webp`) i `kawa-qr.png` do buycoffee.to/kawadlalastminute – wszystko w głównym folderze, bez podfolderów.
 - `manifest.webmanifest`: start z `app.html`.
 
 ## Nowości w 1.3: kasa samoobsługowa
