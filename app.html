@@ -741,7 +741,7 @@
       <h2>📸 Rozpoznawanie zdjęć</h2>
       <button class="btn block" data-kw style="margin-bottom:12px">🧭 Przewodnik: darmowy klucz w 2 minuty</button>
       <div class="prov">
-        <div class="provhead"><b>Gemini</b><span class="pill">darmowy</span><a class="keylink" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Faistudio.google.com%2Fapp%2Fapikey" target="_blank" rel="noopener">🔑 Utwórz klucz ↗</a></div>
+        <div class="provhead"><b>Gemini</b><span class="pill">darmowy</span><a class="keylink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 Utwórz klucz ↗</a></div>
         <div class="keylist" id="gKeys"></div>
         <div class="ksteps">👤 Zaloguj → <b>Create API key</b> → 📋 Kopiuj → wklej tutaj</div>
         <div class="keyrow"><input id="gKeyNew" type="password" autocomplete="off" spellcheck="false" placeholder="Wklej klucz AQ.… / AIza…"><button class="btn" id="gKeyAdd" aria-label="Dodaj klucz">＋</button></div>
@@ -913,7 +913,7 @@
     <p class="small" style="margin:4px 0 10px">Jedzenie na zdjęciu rozpoznaje sztuczna inteligencja Google (Gemini). Potrzebujesz do tego własnego <b>darmowego klucza</b> – to coś jak hasło dostępu. Bez karty i bez opłat.</p>
     <ol class="kw">
       <li><b>Otwórz Google AI Studio</b> i zaloguj się kontem Google (tym samym co do Gmaila lub YouTube).
-        <a class="btn block kwa" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Faistudio.google.com%2Fapp%2Fapikey" target="_blank" rel="noopener">🌐 Otwórz Google AI Studio ↗</a></li>
+        <a class="btn block kwa" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🌐 Otwórz Google AI Studio ↗</a></li>
       <li><b>Kliknij „Create API key”</b> (Utwórz klucz API). Jeśli Google zapyta o regulamin albo projekt – zaakceptuj i zostaw domyślny.
         <div class="mock"><span class="mbtn">🔑 Create API key</span></div></li>
       <li><b>Skopiuj klucz</b> – długi ciąg znaków zaczynający się od <code>AQ.</code> albo <code>AIza</code>. Obok jest przycisk kopiowania.
@@ -942,13 +942,13 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="ikony.js?v=2.9"></script>
-<script src="produkty.js?v=2.9"></script>
-<script src="skladniki.js?v=2.9"></script>
-<script src="pamiec.js?v=2.9"></script>
+<script src="ikony.js?v=2.9.1"></script>
+<script src="produkty.js?v=2.9.1"></script>
+<script src="skladniki.js?v=2.9.1"></script>
+<script src="pamiec.js?v=2.9.1"></script>
 <script>
 (() => {
-  const APP_VERSION = '2.9';
+  const APP_VERSION = '2.9.1';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -3166,7 +3166,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   })();
 })();
 </script>
-<script src="asystent.js?v=2.9"></script>
+<script src="asystent.js?v=2.9.1"></script>
 
 </body>
 </html>
