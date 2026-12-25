@@ -543,6 +543,8 @@
     <div id="needProfile" class="notice warn hidden">👤 <a href="#" id="goProfile">Uzupełnij profil</a>, aby policzyć limit.</div>
     <div id="calcWarn" class="notice warn hidden"></div>
 
+    <kotek-talerz></kotek-talerz>
+
     <!-- kalorie -->
     <div class="card" data-k="sum" data-title="🔥 Podsumowanie dnia">
       <div class="hero">
@@ -798,6 +800,7 @@
     <a class="card aboutlink" href="./?o"><span class="ai">ℹ️</span><span><b>O Talerzyku</b><small>Film, pytania, regulamin</small></span><span class="go">›</span></a>
     <div class="card help" id="helpCard">
       <h2>❓ Jak to działa</h2>
+      <details id="help-kot"><summary>🐾 Minutek, Twój asystent</summary><p>Mów albo pisz: „zjadłam 2 jajka i kromkę chleba”, „wypiłem szklankę wody”, „8000 kroków”, „ważę 72,5”, „jak mi idzie?”, „co zjeść na kolację?”, „nie jem mięsa”. Każdy zapis potwierdzasz, a „cofnij” usuwa ostatni.<br>Pochwały i podpowiedzi liczy sam telefon. AI przez Twój klucz pytam dopiero po zgodzie: wysyłam wtedy pytanie i skrót diety z tygodnia, bez wagi i danych osobowych. Wyłączysz to słowami „wyłącz AI”.<br>„Dania dnia” prowadzą do Gastro Radomsko. Przeczytaj Minutkowi kilka dań, a wybierze to, które najlepiej uzupełni Twój dzień.<br>Minutek nie zastępuje lekarza ani dietetyka.</p></details>
       <details id="help-limit"><summary>🎯 Limit kalorii</summary><p>Podstawowa przemiana materii (wzór Mifflina) × aktywność w ciągu dnia, plus kroki i trening, minus deficyt na wybrane tempo chudnięcia. Limit nie spada poniżej 1500 kcal (mężczyźni) i 1200 kcal (kobiety). Szczegóły dnia: ⓘ przy krokach.</p></details>
       <details id="help-rings"><summary>⭕ Kółka na ekranie Dziś</summary><p><b>Białko, węgle, tłuszcz</b> – zjedzone / dzienny cel. Białko 1,6 g na kg, tłuszcz 30% limitu, reszta to węglowodany.<br><b>Warzywa</b> – warzywa, owoce i strączki, cel 400 g.<br><b>Cukier</b> – cukry wolne (dodany cukier, miód, syropy, soki), limit 30 g. Po przekroczeniu kółko robi się czerwone.<br><b>Napoje</b> – ile procent wypitych napojów to dobre wybory (zielone kropki).<br>Dotknij kółka, aby zobaczyć historię.</p></details>
       <details id="help-water"><summary>💧 Płyny</summary><p>Cel rośnie z wagą i krokami. Kawa i alkohol nie liczą się do nawodnienia – pokazuję je osobno jako „poza bilansem”. Kropki przy napojach: zielona – dobry wybór, żółta – z umiarem, czerwona – ograniczaj.</p></details>
@@ -939,13 +942,13 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="ikony.js?v=2.7"></script>
-<script src="produkty.js?v=2.7"></script>
-<script src="skladniki.js?v=2.7"></script>
-<script src="pamiec.js?v=2.7"></script>
+<script src="ikony.js?v=2.9"></script>
+<script src="produkty.js?v=2.9"></script>
+<script src="skladniki.js?v=2.9"></script>
+<script src="pamiec.js?v=2.9"></script>
 <script>
 (() => {
-  const APP_VERSION = '2.8';
+  const APP_VERSION = '2.9';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -1181,7 +1184,9 @@
   }
   setInterval(() => { if (day && dayKey === todayKey() && !document.hidden) renderFast(); }, 60 * 1000);
 
+  let kotCb = null;
   function renderToday(){
+    if (kotCb) kotCb();
     if (!day) return;
     renderDateLabel();
     const c = calc(profile, day.steps, day.extra), t = totals(day);
@@ -3089,6 +3094,61 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   // link „…/#polec” otwiera od razu zakładkę Poleć
   function handleHash(){ if (location.hash === '#polec') { showTab('share'); history.replaceState(null, '', location.pathname + location.search); } }
 
+  // ---------- 🐾 łącznik dla asystenta (asystent.js) ----------
+  // Asystent nie rusza danych sam: czyta i zapisuje tylko przez te funkcje.
+  const kotKey = n => { const d = new Date(); d.setDate(d.getDate() - n); return keyOf(d); };
+  const kotRaw = k => { let r = null; try { r = JSON.parse(localStorage.getItem('talerz:day-' + k)); } catch {} return Object.assign(emptyDay(k), r || {}); };
+  const kotIt = it => { const pr = prodFor(it.name), s = pr && SKL[pr.name]; return Object.assign(it, { grp:pr ? pr.grp : '', veg:!!(FOOD[it.cat] && FOOD[it.cat].veg), kol:s && s[5] || '' }); };
+  // zmiana w wybranym dniu: na otwartym dniu od razu widać ją na ekranie, inny dzień zapisuję w tle
+  async function kotDzien(k, fn){
+    if (day && dayKey === k) { fn(day); renderToday(); await saveDay(); return; }
+    const d = (await store.get('day-' + k)) || emptyDay(k); d.meals = d.meals || []; d.drinks = d.drinks || []; fn(d);
+    const c = calc(profile, d.steps, d.extra); d.limit = c ? c.limit : null; d.eaten = totals(d).kcal; await save('day-' + k, d); if (day) renderToday();
+  }
+  window.TAL_KOT = {
+    profil: () => profile,
+    klucz: kotKey,
+    godzina: () => nowMin() / 60,
+    dzis: () => day && dayKey === todayKey() ? day : kotRaw(todayKey()),
+    dni: async () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('talerz:day-')) { const d = JSON.parse(localStorage.getItem(k)); if (d && d.date) o[d.date] = d; } } } catch {} if (day) o[day.date] = day; return o; },
+    limit: d => calc(profile, d && d.steps, d && d.extra),
+    sumy: totals, jakosc: foodStats, plyny: drinkStats, status: dayStatus, celWody: waterGoal, brakWody: waterBehind,
+    skladniki: d => { const r = dayNutr(d); return { v:r.v, col:[...r.col], plants:[...r.plants], fish:r.fish }; },
+    braki: L => NUTR.map((N, i) => ({ n:N.n, tip:N.tip, pct:L.length ? L.reduce((a, d) => a + d.v[i], 0) / L.length / N.ref(profile) * 100 : 0 })).sort((a, b) => a.pct - b.pct),
+    kolory: () => COLORS,
+    produkt: (n, g) => { const pr = PRODS.find(x => x.name === n); return pr ? kotIt(prItem(pr, g)) : null; },
+    rozpoznaj: t => { const r = localParse(String(t || '')); return { items:r.items.map(x => kotIt(prItem(x.pr, x.g))), miss:r.miss }; },
+    // zwraca funkcję cofającą
+    dodaj: async (list, nazwa, czas, wstecz) => {
+      const k = kotKey(wstecz || 0), n = new Date(), tm = czas || (wstecz ? '12:00' : `${pad(n.getHours())}:${pad(n.getMinutes())}`), food = [], dr = []; let id = null;
+      list.forEach(it => { const dk = drinkKeyOf(it); if (dk && it.grams > 0) dr.push({ t:tm, ml:Math.round(it.grams), type:dk, n:String(it.name).slice(0, 40), kid:uid() }); else food.push(it); });
+      let meal = null;
+      if (food.length) { const M = food.map(it => { const v = itemVals(it); return { name:it.name, cat:it.cat, grams:it.grams, kcal:r0(v.kcal), p:r1(v.p), c:r1(v.c), f:r1(v.f), sug:r1(v.sug) }; }), s = x => r1(M.reduce((a, i) => a + i[x], 0)); id = uid(); meal = { id, time:tm, name:nazwa || food.map(i => i.name).slice(0, 2).join(', '), kcal:r0(s('kcal')), p:s('p'), c:s('c'), f:s('f'), items:M, thumb:null }; }
+      await kotDzien(k, d => { if (meal) d.meals.push(meal); if (dr.length) { d.drinks.push(...dr); d.drinks.sort((a, b) => a.t.localeCompare(b.t)); } });
+      if (dr.length) lastNotified = null;
+      const kids = dr.map(x => x.kid);
+      return () => kotDzien(k, d => { d.meals = d.meals.filter(m => m.id !== id); d.drinks = d.drinks.filter(x => !kids.includes(x.kid)); });
+    },
+    aktywnosc: async (pole, n) => { const k = todayKey(); let old = 0; await kotDzien(k, d => { old = d[pole] || 0; d[pole] = r0(n); }); return () => kotDzien(k, d => { d[pole] = old; }); },
+    waga: async kg => {
+      const old = { weights:profile.weights, weight:profile.weight }, set = async () => { await save('profile', profile); renderWeight(); profileInfo(); if (day) { await saveDay(); renderToday(); } };
+      profile.weights = upsertWeight(profile.weights, todayKey(), r1(kg)); profile.weight = r1(kg); if (!profile.startWeight) profile.startWeight = r1(kg); await set();
+      return async () => { Object.assign(profile, old); await set(); };
+    },
+    idz: v => {
+      if (v === 'klucz') { showTab('profile'); openKeyWiz(); return; }
+      if (v === 'zdjecie') { showTab('today'); openSheet(); return; }
+      if (/^hist-/.test(v)) { histPart = v.slice(5); showTab('history'); return; }
+      showTab(v);
+    },
+    ai: {
+      jest: () => hasAnyKey(aiCfg()),
+      pytaj: async p => parseJson((await askWithRotation(p, null, new AbortController().signal)).text),
+      posilek: async t => { const d = parseJson((await askWithRotation(PROMPT_TEXT(t), null, new AbortController().signal)).text); return (d.items || []).slice(0, 20).map(it => { const g = Math.max(1, +it.grams || 100); return kotIt({ name:String(it.name || 'Składnik').slice(0, 60), cat:FOOD[it.category] ? it.category : 'inne', grams:r0(g), per:{ kcal:(+it.kcal||0)/g, p:(+it.protein||0)/g, c:(+it.carbs||0)/g, f:(+it.fat||0)/g, sug:(+it.free_sugar||0)/g } }); }); }
+    },
+    poZmianie: fn => { kotCb = fn; }
+  };
+
   // ---------- START ----------
   $('appVer').textContent = APP_VERSION;
   $('updCheck').onclick = e => { e.preventDefault(); checkUpdate(true); };
@@ -3106,6 +3166,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   })();
 })();
 </script>
+<script src="asystent.js?v=2.9"></script>
 
 </body>
 </html>
