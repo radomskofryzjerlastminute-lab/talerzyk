@@ -800,7 +800,7 @@
     <a class="card aboutlink" href="./?o"><span class="ai">ℹ️</span><span><b>O Talerzyku</b><small>Film, pytania, regulamin</small></span><span class="go">›</span></a>
     <div class="card help" id="helpCard">
       <h2>❓ Jak to działa</h2>
-      <details id="help-kot"><summary>🐾 Minutek, Twój asystent</summary><p>Mów albo pisz: „zjadłam 2 jajka i kromkę chleba”, „wypiłem szklankę wody”, „8000 kroków”, „ważę 72,5”, „jak mi idzie?”, „co zjeść na kolację?”, „nie jem mięsa”. Każdy zapis potwierdzasz, a „cofnij” usuwa ostatni.<br>Pochwały i podpowiedzi liczy sam telefon. AI przez Twój klucz pytam dopiero po zgodzie: wysyłam wtedy pytanie i skrót diety z tygodnia, bez wagi i danych osobowych. Wyłączysz to słowami „wyłącz AI”.<br>„Dania dnia” prowadzą do Gastro Radomsko. Przeczytaj Minutkowi kilka dań, a wybierze to, które najlepiej uzupełni Twój dzień.<br>Minutek nie zastępuje lekarza ani dietetyka.</p></details>
+      <details id="help-kot"><summary>🐾 Minutek, Twój asystent</summary><p>Aparat obok mikrofonu: zrób zdjęcie posiłku. Mów albo pisz: „zjadłam 2 jajka i kromkę chleba”, „wypiłem szklankę wody”, „8000 kroków”, „ważę 72,5”, „jak mi idzie?”, „co zjeść na kolację?”, „nie jem mięsa”. Każdy zapis potwierdzasz, a „cofnij” usuwa ostatni.<br>Pochwały i podpowiedzi liczy sam telefon. AI przez Twój klucz pytam dopiero po zgodzie: wysyłam wtedy pytanie i skrót diety z tygodnia, bez wagi i danych osobowych. Wyłączysz to słowami „wyłącz AI”.<br>„Dania dnia” prowadzą do Gastro Radomsko. Przeczytaj Minutkowi kilka dań, a wybierze to, które najlepiej uzupełni Twój dzień.<br>Minutek nie zastępuje lekarza ani dietetyka.</p></details>
       <details id="help-limit"><summary>🎯 Limit kalorii</summary><p>Podstawowa przemiana materii (wzór Mifflina) × aktywność w ciągu dnia, plus kroki i trening, minus deficyt na wybrane tempo chudnięcia. Limit nie spada poniżej 1500 kcal (mężczyźni) i 1200 kcal (kobiety). Szczegóły dnia: ⓘ przy krokach.</p></details>
       <details id="help-rings"><summary>⭕ Kółka na ekranie Dziś</summary><p><b>Białko, węgle, tłuszcz</b> – zjedzone / dzienny cel. Białko 1,6 g na kg, tłuszcz 30% limitu, reszta to węglowodany.<br><b>Warzywa</b> – warzywa, owoce i strączki, cel 400 g.<br><b>Cukier</b> – cukry wolne (dodany cukier, miód, syropy, soki), limit 30 g. Po przekroczeniu kółko robi się czerwone.<br><b>Napoje</b> – ile procent wypitych napojów to dobre wybory (zielone kropki).<br>Dotknij kółka, aby zobaczyć historię.</p></details>
       <details id="help-water"><summary>💧 Płyny</summary><p>Cel rośnie z wagą i krokami. Kawa i alkohol nie liczą się do nawodnienia – pokazuję je osobno jako „poza bilansem”. Kropki przy napojach: zielona – dobry wybór, żółta – z umiarem, czerwona – ograniczaj.</p></details>
@@ -942,13 +942,13 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="ikony.js?v=2.9.1"></script>
-<script src="produkty.js?v=2.9.1"></script>
-<script src="skladniki.js?v=2.9.1"></script>
-<script src="pamiec.js?v=2.9.1"></script>
+<script src="ikony.js?v=2.9.2"></script>
+<script src="produkty.js?v=2.9.2"></script>
+<script src="skladniki.js?v=2.9.2"></script>
+<script src="pamiec.js?v=2.9.2"></script>
 <script>
 (() => {
-  const APP_VERSION = '2.9.1';
+  const APP_VERSION = '2.9.2';
   // ---------- narzędzia ----------
   const $ = id => document.getElementById(id);
   const r0 = n => Math.round(Number(n) || 0);
@@ -3135,6 +3135,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
       profile.weights = upsertWeight(profile.weights, todayKey(), r1(kg)); profile.weight = r1(kg); if (!profile.startWeight) profile.startWeight = r1(kg); await set();
       return async () => { Object.assign(profile, old); await set(); };
     },
+    foto: f => { showTab('today'); openSheet(); try { const t = new DataTransfer(), i = $('photo'); t.items.add(f); i.files = t.files; i.dispatchEvent(new Event('change')); } catch { toast('Dotknij „Zdjęcie” i wybierz je jeszcze raz'); } },
     idz: v => {
       if (v === 'klucz') { showTab('profile'); openKeyWiz(); return; }
       if (v === 'zdjecie') { showTab('today'); openSheet(); return; }
@@ -3166,7 +3167,7 @@ Jeśli opis nie dotyczy jedzenia: {"meal_name":"","items":[],"confidence":"niska
   })();
 })();
 </script>
-<script src="asystent.js?v=2.9.1"></script>
+<script src="asystent.js?v=2.9.2"></script>
 
 </body>
 </html>
